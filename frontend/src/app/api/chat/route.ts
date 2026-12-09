@@ -1479,7 +1479,7 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
                   messages: messagesToUse,
                   stream: true,
                   temperature: 0.5,
-                  max_tokens: 8192,
+                  max_tokens: 16384,
                 });
 
                 for await (const chunk of response) {
