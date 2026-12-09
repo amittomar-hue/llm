@@ -80,6 +80,22 @@ const GROQ_MODEL_MAP: Record<string, string> = {
   "reverb-strategic-template": "meta-llama/llama-4-scout-17b-16e-instruct",
 };
 
+// OpenRouter free-model map (primary provider).
+const OPENROUTER_MODEL_MAP: Record<string, string> = {
+  "reverb-apex": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "reverb-core": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "reverb-pulse": "nvidia/nemotron-3.5-lightning:free",
+  "reverb-tuned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "reverb-strategic": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "reverb-strategic-template": "nvidia/nemotron-3-ultra-550b-a55b:free",
+};
+
+const OPENROUTER_FALLBACK: string[] = [
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "nvidia/nemotron-3.5-lightning:free",
+  "google/gemma-4-26b-a4b-it:free",
+];
+
 // Per-model fallback chains. Ordered by TPM headroom so we degrade gracefully
 // under rate-limit / over-budget conditions instead of erroring out.
 const FALLBACK_CHAIN: Record<string, string[]> = {
@@ -478,9 +494,10 @@ export async function POST(req: NextRequest) {
       : undefined;
 
   const groqKey = process.env.GROQ_API_KEY?.replace(/[﻿​]/g, "").trim();
-  if (!groqKey) {
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.replace(/[﻿​]/g, "").trim();
+  if (!groqKey && !openRouterKey) {
     return new Response(
-      JSON.stringify({ error: "GROQ_API_KEY is not configured." }),
+      JSON.stringify({ error: "No LLM provider configured. Set OPENROUTER_API_KEY or GROQ_API_KEY." }),
       { status: 500, headers: { "Content-Type": "application/json" } }
     );
   }
@@ -757,10 +774,15 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const groq = new OpenAI({
+  const groq = groqKey ? new OpenAI({
     apiKey: groqKey,
     baseURL: "https://api.groq.com/openai/v1",
-  });
+  }) : null;
+
+  const openRouter = openRouterKey ? new OpenAI({
+    apiKey: openRouterKey,
+    baseURL: "https://openrouter.ai/api/v1",
+  }) : null;
 
   // Inject today's date so the model can reason about freshness ("as of today"
   // framing, flagging stale tactics, prioritizing recent context).
@@ -1310,7 +1332,7 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
             .slice(-4)
             .map((m) => `${m.role.toUpperCase()}: ${m.content.slice(0, 300)}`)
             .join("\n");
-          const plan = await planResearch(userQuery, recentContext, groqKey);
+          const plan = await planResearch(userQuery, recentContext, groqKey ?? "");
 
           controller.enqueue(encoder.encode(encodeIntentMarker(plan.intent)));
 
@@ -1445,6 +1467,40 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
           let succeeded = false;
           let lastError: Error | null = null;
 
+          // ── TRY OPENROUTER FIRST (primary provider) ──────────────
+          if (openRouter) {
+            const orPrimary = OPENROUTER_MODEL_MAP[effectiveModelId] ?? OPENROUTER_MODEL_MAP["reverb-core"];
+            const orModels = [orPrimary, ...OPENROUTER_FALLBACK.filter((m) => m !== orPrimary)];
+            for (const orModel of orModels) {
+              try {
+                const messagesToUse = groqMessages.map((m) => ({ ...m }));
+                const response = await openRouter.chat.completions.create({
+                  model: orModel,
+                  messages: messagesToUse,
+                  stream: true,
+                  temperature: 0.5,
+                  max_tokens: maxTokensForModel,
+                });
+
+                for await (const chunk of response) {
+                  const token = chunk.choices[0]?.delta?.content;
+                  if (token) {
+                    fullResponse += token;
+                    controller.enqueue(encoder.encode(token));
+                  }
+                }
+                succeeded = true;
+                break;
+              } catch (err: unknown) {
+                lastError = err instanceof Error ? err : new Error(String(err));
+                console.warn(`OpenRouter ${orModel} failed:`, lastError.message);
+              }
+            }
+          }
+
+          // ── GROQ FALLBACK (if OpenRouter failed or unavailable) ──
+          if (!succeeded && groq) {
+
           for (const modelName of tryModels) {
             // Try full → slim on each model in the chain
             for (const attempt of ["full", "slim"] as const) {
@@ -1459,7 +1515,7 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
               fitToBudget(messagesToUse, inputBudget);
 
               try {
-                const response = await groq.chat.completions.create({
+                const response = await groq!.chat.completions.create({
                   model: modelName,
                   messages: messagesToUse,
                   stream: true,
@@ -1547,6 +1603,8 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
               throw lastError;
             }
           }
+
+          } // end Groq fallback
         }
 
         // ── SAFETY: output guardrail (post-stream sidecar) ──
