@@ -22,8 +22,8 @@ export default function TermsPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://llm-amits-projects-d3468251.vercel.app" },
-      { "@type": "ListItem", position: 2, name: "Terms of Service", item: "https://llm-amits-projects-d3468251.vercel.app/terms" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://llm-azure-tau.vercel.app" },
+      { "@type": "ListItem", position: 2, name: "Terms of Service", item: "https://llm-azure-tau.vercel.app/terms" },
     ],
   };
 

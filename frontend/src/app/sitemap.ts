@@ -5,7 +5,7 @@
 
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://llm-amits-projects-d3468251.vercel.app";
+const SITE_URL = "https://llm-azure-tau.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

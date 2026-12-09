@@ -9,7 +9,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const SITE_URL = "https://llm-amits-projects-d3468251.vercel.app";
+const SITE_URL = "https://llm-azure-tau.vercel.app";
 const SITE_NAME = "Reverb";
 const SITE_TITLE = "Reverb — Enterprise Marketing Intelligence";
 const SITE_DESCRIPTION =

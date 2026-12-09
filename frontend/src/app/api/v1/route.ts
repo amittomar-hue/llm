@@ -33,8 +33,8 @@ export async function GET() {
       description:
         "Bearer-authenticated REST API for generating brand-grounded marketing content. " +
         "Authenticate with keys from /settings/api-keys.",
-      documentation: "https://llm-amits-projects-d3468251.vercel.app/docs/api",
-      key_management: "https://llm-amits-projects-d3468251.vercel.app/settings/api-keys",
+      documentation: "https://llm-azure-tau.vercel.app/docs/api",
+      key_management: "https://llm-azure-tau.vercel.app/settings/api-keys",
       auth: {
         scheme: "Bearer",
         header_format: "Authorization: Bearer reverb_live_<40-char-secret>",
@@ -62,7 +62,7 @@ export async function GET() {
         },
       ],
       example_curl:
-        "curl https://llm-amits-projects-d3468251.vercel.app/api/v1/chat \\\n" +
+        "curl https://llm-azure-tau.vercel.app/api/v1/chat \\\n" +
         '  -H "Authorization: Bearer reverb_live_YOUR_KEY" \\\n' +
         '  -H "Content-Type: application/json" \\\n' +
         "  -d '{\"prompt\":\"Write 3 LinkedIn ad headlines.\",\"agent_id\":\"YOUR_AGENT_UUID\"}'",

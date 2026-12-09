@@ -47,7 +47,7 @@ export default function ApiDocsPage() {
 
         <div className="resource-prose">
           <h2>Base URL</h2>
-          <pre><code>https://llm-amits-projects-d3468251.vercel.app/api/v1</code></pre>
+          <pre><code>https://llm-azure-tau.vercel.app/api/v1</code></pre>
 
           <h2>Authentication</h2>
           <p>
@@ -109,7 +109,7 @@ export default function ApiDocsPage() {
           </table>
 
           <h2>Example — cURL</h2>
-          <pre><code>{`curl https://llm-amits-projects-d3468251.vercel.app/api/v1/chat \\
+          <pre><code>{`curl https://llm-azure-tau.vercel.app/api/v1/chat \\
   -H "Authorization: Bearer reverb_live_YOUR_KEY_HERE" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -118,7 +118,7 @@ export default function ApiDocsPage() {
   }'`}</code></pre>
 
           <h2>Example — Node.js (fetch)</h2>
-          <pre><code>{`const res = await fetch("https://llm-amits-projects-d3468251.vercel.app/api/v1/chat", {
+          <pre><code>{`const res = await fetch("https://llm-azure-tau.vercel.app/api/v1/chat", {
   method: "POST",
   headers: {
     "Authorization": \`Bearer \${process.env.Reverb_API_KEY}\`,
@@ -136,7 +136,7 @@ console.log(data.response);`}</code></pre>
           <pre><code>{`import os, requests
 
 r = requests.post(
-    "https://llm-amits-projects-d3468251.vercel.app/api/v1/chat",
+    "https://llm-azure-tau.vercel.app/api/v1/chat",
     headers={"Authorization": f"Bearer {os.environ['Reverb_API_KEY']}"},
     json={
         "prompt": "Write 3 LinkedIn ad headlines for our new AI-accelerated data platform.",
@@ -148,7 +148,7 @@ r.raise_for_status()
 print(r.json()["response"])`}</code></pre>
 
           <h2>Example — multi-turn conversation</h2>
-          <pre><code>{`curl https://llm-amits-projects-d3468251.vercel.app/api/v1/chat \\
+          <pre><code>{`curl https://llm-azure-tau.vercel.app/api/v1/chat \\
   -H "Authorization: Bearer reverb_live_YOUR_KEY_HERE" \\
   -H "Content-Type: application/json" \\
   -d '{

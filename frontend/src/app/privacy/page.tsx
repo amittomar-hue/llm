@@ -22,8 +22,8 @@ export default function PrivacyPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://llm-amits-projects-d3468251.vercel.app" },
-      { "@type": "ListItem", position: 2, name: "Privacy Policy", item: "https://llm-amits-projects-d3468251.vercel.app/privacy" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://llm-azure-tau.vercel.app" },
+      { "@type": "ListItem", position: 2, name: "Privacy Policy", item: "https://llm-azure-tau.vercel.app/privacy" },
     ],
   };
 
