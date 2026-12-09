@@ -50,3 +50,4 @@ qdrant_data/
 .cache/
 coverage/
 .nyc_output/
+.vercel
