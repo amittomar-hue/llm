@@ -82,10 +82,10 @@ const GROQ_MODEL_MAP: Record<string, string> = {
 
 // OpenRouter free-model map (primary provider).
 const OPENROUTER_MODEL_MAP: Record<string, string> = {
-  "DMOOP-apex": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "DMOOP-core": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "DMOOP-apex": "nvidia/nemotron-3.5-lightning:free",
+  "DMOOP-core": "nvidia/nemotron-3.5-lightning:free",
   "DMOOP-pulse": "nvidia/nemotron-3.5-lightning:free",
-  "DMOOP-tuned": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "DMOOP-tuned": "nvidia/nemotron-3.5-lightning:free",
   "DMOOP-strategic": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "DMOOP-strategic-template": "nvidia/nemotron-3-ultra-550b-a55b:free",
 };
@@ -1479,7 +1479,7 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
                   messages: messagesToUse,
                   stream: true,
                   temperature: 0.5,
-                  max_tokens: 16384,
+                  max_tokens: 8192,
                 });
 
                 for await (const chunk of response) {
