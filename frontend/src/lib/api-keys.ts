@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────
 // API key helpers — generation, hashing, and Bearer-token
-// verification for Reverb's public /api/v1/* surface.
+// verification for DMOOP's public /api/v1/* surface.
 //
 // Format: `reverb_live_<40-char base64url secret>`
 //   • ~30 bytes of crypto randomness → 40 char URL-safe encoding

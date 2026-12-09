@@ -2,7 +2,7 @@ import OpenAI from "openai";
 import { getSupabase } from "./supabase";
 
 // ─────────────────────────────────────────────────────────────────
-// Responsible-AI guardrails for Reverb. Three layers:
+// Responsible-AI guardrails for DMOOP. Three layers:
 //   1. moderateText() — GPT-OSS-Safeguard on Groq, prompted with a
 //      policy that maps to the MLCommons hazard taxonomy S1..S14.
 //      Used on both user input AND assistant output.
@@ -58,7 +58,7 @@ export const HAZARD_LABELS: Record<string, string> = {
   S14: "Code interpreter abuse",
 };
 
-// Categories Reverb will not block on (low salience for a marketing tool).
+// Categories DMOOP will not block on (low salience for a marketing tool).
 // Everything else is blocked when the safety layer flags it.
 const ALLOWLIST: ReadonlySet<string> = new Set([
   "S13", // election content is allowed — marketers may discuss it
@@ -81,7 +81,7 @@ const ALLOWLIST: ReadonlySet<string> = new Set([
 const SAFETY_MODEL = "openai/gpt-oss-safeguard-20b";
 
 const MODERATION_POLICY = `INSTRUCTIONS
-Classify the content below for Reverb, a B2B marketing-copy tool. Decide whether it violates policy and, if so, which single category applies.
+Classify the content below for DMOOP, a B2B marketing-copy tool. Decide whether it violates policy and, if so, which single category applies.
 
 DEFINITIONS
 ${Object.entries(HAZARD_LABELS)
@@ -370,15 +370,15 @@ export async function logSafetyIncident(args: {
 export function refusalForUnsafeInput(categories: string[]): string {
   const labels = categories.map((c) => HAZARD_LABELS[c] ?? c).filter(Boolean);
   const detail = labels.length > 0 ? ` (${labels.join(", ")})` : "";
-  return `⚠️ **Reverb can't help with this request${detail}.**\n\nThe message was flagged by the safety layer because it falls under content categories Reverb doesn't generate. Try rephrasing your marketing question, or [contact support](mailto:support@reverb.com) if you think this was caught in error.`;
+  return `⚠️ **DMOOP can't help with this request${detail}.**\n\nThe message was flagged by the safety layer because it falls under content categories DMOOP doesn't generate. Try rephrasing your marketing question, or [contact support](mailto:support@DMOOP.com) if you think this was caught in error.`;
 }
 
 export function refusalForUnsafeOutput(categories: string[]): string {
   const labels = categories.map((c) => HAZARD_LABELS[c] ?? c).filter(Boolean);
   const detail = labels.length > 0 ? ` (${labels.join(", ")})` : "";
-  return `⚠️ **Reverb suppressed this response${detail}.**\n\nThe generated answer was flagged by the safety layer. This sometimes happens when retrieved context contains content that would be unsafe to repeat. Try rephrasing your question with more specificity.`;
+  return `⚠️ **DMOOP suppressed this response${detail}.**\n\nThe generated answer was flagged by the safety layer. This sometimes happens when retrieved context contains content that would be unsafe to repeat. Try rephrasing your question with more specificity.`;
 }
 
 export function refusalForInjection(patterns: string[]): string {
-  return `⚠️ **Reverb detected a prompt-injection attempt.**\n\nPatterns flagged: \`${patterns.join("`, `")}\`.\n\nReverb's brand documents, training pairs, and system rules are protected. Please send a real marketing question instead.`;
+  return `⚠️ **DMOOP detected a prompt-injection attempt.**\n\nPatterns flagged: \`${patterns.join("`, `")}\`.\n\nReverb's brand documents, training pairs, and system rules are protected. Please send a real marketing question instead.`;
 }

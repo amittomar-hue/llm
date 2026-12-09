@@ -25,7 +25,7 @@ type Stage = "verifying" | "ready" | "invalid";
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen" style={{ background: "var(--reverb-bg-app)" }} />}>
+    <Suspense fallback={<div className="min-h-screen" style={{ background: "var(--DMOOP-bg-app)" }} />}>
       <ResetPasswordForm />
     </Suspense>
   );
@@ -107,19 +107,19 @@ function ResetPasswordForm() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ background: "var(--reverb-bg-app)" }}>
+    <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ background: "var(--DMOOP-bg-app)" }}>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none opacity-50"
         style={{ background: "radial-gradient(ellipse at top, rgba(193,74,42,0.12) 0%, transparent 70%)" }} />
-      <div className="relative w-full max-w-md reverb-fade-in">
+      <div className="relative w-full max-w-md DMOOP-fade-in">
         <div className="flex justify-center mb-7">
-          <span className="font-semibold tracking-tight text-[var(--reverb-accent)] text-lg">Reverb</span>
+          <span className="font-semibold tracking-tight text-[var(--DMOOP-accent)] text-lg">DMOOP</span>
         </div>
 
-        <div className="p-6 sm:p-8 rounded-2xl" style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-xl)" }}>
+        <div className="p-6 sm:p-8 rounded-2xl" style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-xl)" }}>
           {stage === "verifying" && (
             <div className="text-center py-6">
-              <Loader2 size={26} className="animate-spin text-[var(--reverb-accent)] mx-auto mb-3" />
-              <p className="text-[13.5px] text-[var(--reverb-text-secondary)]">Verifying your reset link…</p>
+              <Loader2 size={26} className="animate-spin text-[var(--DMOOP-accent)] mx-auto mb-3" />
+              <p className="text-[13.5px] text-[var(--DMOOP-text-secondary)]">Verifying your reset link…</p>
             </div>
           )}
 
@@ -128,15 +128,15 @@ function ResetPasswordForm() {
               <div className="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center bg-red-50">
                 <AlertCircle size={26} className="text-red-600" />
               </div>
-              <h1 className="text-[22px] font-semibold tracking-tight text-[var(--reverb-text-primary)] mb-2">Link expired</h1>
-              <p className="text-[13.5px] text-[var(--reverb-text-secondary)] mb-6 leading-relaxed">
+              <h1 className="text-[22px] font-semibold tracking-tight text-[var(--DMOOP-text-primary)] mb-2">Link expired</h1>
+              <p className="text-[13.5px] text-[var(--DMOOP-text-secondary)] mb-6 leading-relaxed">
                 {invalidReason || "This reset link is no longer valid."} Request a fresh one and try again.
               </p>
-              <Link href="/forgot-password" className="inline-block h-11 px-5 rounded-xl reverb-btn-primary text-[14px] font-semibold leading-[42px]">
+              <Link href="/forgot-password" className="inline-block h-11 px-5 rounded-xl DMOOP-btn-primary text-[14px] font-semibold leading-[42px]">
                 Get a new link
               </Link>
               <div className="mt-4">
-                <Link href="/signin" className="text-[13px] font-semibold text-[var(--reverb-accent)] hover:text-[var(--reverb-accent-rich)]">
+                <Link href="/signin" className="text-[13px] font-semibold text-[var(--DMOOP-accent)] hover:text-[var(--DMOOP-accent-rich)]">
                   Back to sign in →
                 </Link>
               </div>
@@ -146,20 +146,20 @@ function ResetPasswordForm() {
           {stage === "ready" && (
             <>
               <div className="text-center mb-7">
-                <h1 className="text-[24px] font-semibold tracking-tight text-[var(--reverb-text-primary)] mb-1.5">Set a new password</h1>
-                <p className="text-[13.5px] text-[var(--reverb-text-secondary)]">Pick something strong — minimum 8 characters</p>
+                <h1 className="text-[24px] font-semibold tracking-tight text-[var(--DMOOP-text-primary)] mb-1.5">Set a new password</h1>
+                <p className="text-[13.5px] text-[var(--DMOOP-text-secondary)]">Pick something strong — minimum 8 characters</p>
               </div>
 
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <div className="relative">
-                  <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--reverb-text-tertiary)] pointer-events-none" />
+                  <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--DMOOP-text-tertiary)] pointer-events-none" />
                   <input type="password" placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password"
-                    className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-white border border-[var(--reverb-border-soft)] text-[14px] focus:outline-none focus:border-[var(--reverb-accent)] focus:ring-4 focus:ring-[var(--reverb-accent)]/10 transition-all" />
+                    className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-white border border-[var(--DMOOP-border-soft)] text-[14px] focus:outline-none focus:border-[var(--DMOOP-accent)] focus:ring-4 focus:ring-[var(--DMOOP-accent)]/10 transition-all" />
                 </div>
                 <div className="relative">
-                  <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--reverb-text-tertiary)] pointer-events-none" />
+                  <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--DMOOP-text-tertiary)] pointer-events-none" />
                   <input type="password" placeholder="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required autoComplete="new-password"
-                    className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-white border border-[var(--reverb-border-soft)] text-[14px] focus:outline-none focus:border-[var(--reverb-accent)] focus:ring-4 focus:ring-[var(--reverb-accent)]/10 transition-all" />
+                    className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-white border border-[var(--DMOOP-border-soft)] text-[14px] focus:outline-none focus:border-[var(--DMOOP-accent)] focus:ring-4 focus:ring-[var(--DMOOP-accent)]/10 transition-all" />
                 </div>
 
                 {error && (
@@ -170,13 +170,13 @@ function ResetPasswordForm() {
                 )}
 
                 <button type="submit" disabled={loading || !password || !confirmPassword}
-                  className="h-11 rounded-xl reverb-btn-primary text-[14px] font-semibold flex items-center justify-center gap-2">
+                  className="h-11 rounded-xl DMOOP-btn-primary text-[14px] font-semibold flex items-center justify-center gap-2">
                   {loading ? <><Loader2 size={15} className="animate-spin" /> Updating…</> : "Update password"}
                 </button>
               </form>
 
-              <p className="text-center text-[13px] text-[var(--reverb-text-secondary)] mt-6">
-                <Link href="/signin" className="font-semibold text-[var(--reverb-accent)] hover:text-[var(--reverb-accent-rich)]">
+              <p className="text-center text-[13px] text-[var(--DMOOP-text-secondary)] mt-6">
+                <Link href="/signin" className="font-semibold text-[var(--DMOOP-accent)] hover:text-[var(--DMOOP-accent-rich)]">
                   Back to sign in
                 </Link>
               </p>

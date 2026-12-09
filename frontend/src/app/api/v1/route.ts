@@ -27,7 +27,7 @@ export async function OPTIONS() {
 export async function GET() {
   return NextResponse.json(
     {
-      name: "Reverb Public API",
+      name: "DMOOP Public API",
       version: "v1",
       status: "operational",
       description:

@@ -15,7 +15,7 @@
 // that agent, we inject brand voice profile + top brand chunks
 // exactly like the internal /api/chat flow (but without the heavy
 // FORMAT CONTRACT persona — third parties want raw content, not
-// Reverb's opinionated formatting).
+// DMOOP's opinionated formatting).
 // ─────────────────────────────────────────────────────────────────
 
 import { NextRequest, NextResponse } from "next/server";

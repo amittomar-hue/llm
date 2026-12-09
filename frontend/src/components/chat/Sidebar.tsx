@@ -72,17 +72,17 @@ export default function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
   const Section = ({ label, items }: { label: string; items: Conversation[] }) =>
     items.length > 0 ? (
       <div className="mb-3">
-        <p className="px-3 py-1.5 text-[10px] font-semibold text-[var(--reverb-text-tertiary)] uppercase tracking-[0.08em]">{label}</p>
+        <p className="px-3 py-1.5 text-[10px] font-semibold text-[var(--DMOOP-text-tertiary)] uppercase tracking-[0.08em]">{label}</p>
         <div className="flex flex-col gap-0.5">
           {items.map((c, i) => (
             <button key={c.id} onClick={() => handleSelect(c.id)} style={{ animationDelay: `${i * 30}ms` }}
               className={cn(
-                "group relative w-full flex items-center gap-2 rounded-xl px-3 py-2 text-left text-[13px] transition-all duration-200 reverb-stagger-in",
+                "group relative w-full flex items-center gap-2 rounded-xl px-3 py-2 text-left text-[13px] transition-all duration-200 DMOOP-stagger-in",
                 activeId === c.id
-                  ? "bg-white text-[var(--reverb-text-primary)] shadow-[0_1px_3px_rgba(78,52,32,0.06),0_4px_12px_rgba(78,52,32,0.05)]"
-                  : "text-[var(--reverb-text-secondary)] hover:bg-white/60 hover:translate-x-0.5"
+                  ? "bg-white text-[var(--DMOOP-text-primary)] shadow-[0_1px_3px_rgba(78,52,32,0.06),0_4px_12px_rgba(78,52,32,0.05)]"
+                  : "text-[var(--DMOOP-text-secondary)] hover:bg-white/60 hover:translate-x-0.5"
               )}>
-              {activeId === c.id && <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-0.5 rounded-r-full bg-[var(--reverb-accent)]" />}
+              {activeId === c.id && <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-0.5 rounded-r-full bg-[var(--DMOOP-accent)]" />}
               <MessageSquare size={13} className="shrink-0 opacity-60" />
               <span className="flex-1 truncate font-medium">{c.title}</span>
             </button>
@@ -96,65 +96,65 @@ export default function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-30 reverb-fade-in"
+          className="md:hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-30 DMOOP-fade-in"
           onClick={onMobileClose}
         />
       )}
 
       <aside
         className={cn(
-          "shrink-0 flex flex-col h-full border-r border-[var(--reverb-border-soft)] transition-transform duration-300 ease-out",
+          "shrink-0 flex flex-col h-full border-r border-[var(--DMOOP-border-soft)] transition-transform duration-300 ease-out",
           // Desktop: always visible at 268px
           "md:w-[268px] md:translate-x-0 md:static",
           // Mobile: fixed drawer, slides in
           "fixed left-0 top-0 bottom-0 w-[280px] max-w-[85vw] z-40",
           mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         )}
-        style={{ background: "var(--reverb-bg-sidebar)" }}
+        style={{ background: "var(--DMOOP-bg-sidebar)" }}
       >
         {/* Logo + new chat */}
         <div className="flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="font-semibold tracking-tight text-[var(--reverb-accent)] text-lg">Reverb</span>
+            <span className="font-semibold tracking-tight text-[var(--DMOOP-accent)] text-lg">DMOOP</span>
           </div>
           <div className="flex items-center gap-1">
             <button onClick={handleNew}
-              className="p-2 rounded-lg text-[var(--reverb-text-secondary)] transition-all duration-200 hover:bg-white hover:shadow-[var(--reverb-shadow-sm)] hover:text-[var(--reverb-text-primary)] active:scale-95" title="New conversation">
+              className="p-2 rounded-lg text-[var(--DMOOP-text-secondary)] transition-all duration-200 hover:bg-white hover:shadow-[var(--DMOOP-shadow-sm)] hover:text-[var(--DMOOP-text-primary)] active:scale-95" title="New conversation">
               <SquarePen size={15} />
             </button>
             <button onClick={onMobileClose}
-              className="md:hidden p-2 rounded-lg text-[var(--reverb-text-secondary)] transition-all duration-200 hover:bg-white active:scale-95" title="Close menu">
+              className="md:hidden p-2 rounded-lg text-[var(--DMOOP-text-secondary)] transition-all duration-200 hover:bg-white active:scale-95" title="Close menu">
               <X size={15} />
             </button>
           </div>
         </div>
 
-        <div className="mx-4 mb-3 h-px bg-gradient-to-r from-transparent via-[var(--reverb-border-soft)] to-transparent" />
+        <div className="mx-4 mb-3 h-px bg-gradient-to-r from-transparent via-[var(--DMOOP-border-soft)] to-transparent" />
 
         {/* Primary nav — always visible, no nested dropdown */}
         <div className="px-2 mb-2">
           <Link
             href="/brand"
             onClick={onMobileClose}
-            className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] text-[var(--reverb-text-primary)] hover:bg-white hover:shadow-[var(--reverb-shadow-sm)] transition-all duration-200 group"
+            className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] text-[var(--DMOOP-text-primary)] hover:bg-white hover:shadow-[var(--DMOOP-shadow-sm)] transition-all duration-200 group"
           >
             <div className="w-8 h-8 rounded-lg bg-[#fbf3ee] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
-              style={{ boxShadow: "var(--reverb-shadow-xs)" }}>
-              <BookOpen size={14} className="text-[var(--reverb-accent)]" />
+              style={{ boxShadow: "var(--DMOOP-shadow-xs)" }}>
+              <BookOpen size={14} className="text-[var(--DMOOP-accent)]" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-semibold text-[13px] tracking-tight">Brand Library</p>
-              <p className="text-[10.5px] text-[var(--reverb-text-tertiary)]">Your brand docs & agent</p>
+              <p className="text-[10.5px] text-[var(--DMOOP-text-tertiary)]">Your brand docs & agent</p>
             </div>
           </Link>
         </div>
 
-        <div className="mx-4 mb-1 h-px bg-gradient-to-r from-transparent via-[var(--reverb-border-soft)] to-transparent" />
+        <div className="mx-4 mb-1 h-px bg-gradient-to-r from-transparent via-[var(--DMOOP-border-soft)] to-transparent" />
 
         {/* Conversations */}
-        <div className="flex-1 overflow-y-auto px-2 py-1 reverb-scroll">
+        <div className="flex-1 overflow-y-auto px-2 py-1 DMOOP-scroll">
           {conversations.length === 0 ? (
-            <p className="px-4 py-8 text-center text-xs text-[var(--reverb-text-tertiary)] leading-relaxed">Start a conversation to see it here.</p>
+            <p className="px-4 py-8 text-center text-xs text-[var(--DMOOP-text-tertiary)] leading-relaxed">Start a conversation to see it here.</p>
           ) : (
             <>
               <Section label="Today" items={groups.today} />
@@ -165,28 +165,28 @@ export default function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
         </div>
 
         {/* User menu */}
-        <div className="border-t border-[var(--reverb-border-soft)] p-2 relative">
+        <div className="border-t border-[var(--DMOOP-border-soft)] p-2 relative">
           {menuOpen && (
-            <div className="absolute bottom-full left-2 right-2 mb-1.5 rounded-xl overflow-hidden reverb-scale-in"
-              style={{ background: "var(--reverb-gradient-card)", boxShadow: "var(--reverb-shadow-lg)", border: "1px solid var(--reverb-border-soft)" }}>
+            <div className="absolute bottom-full left-2 right-2 mb-1.5 rounded-xl overflow-hidden DMOOP-scale-in"
+              style={{ background: "var(--DMOOP-gradient-card)", boxShadow: "var(--DMOOP-shadow-lg)", border: "1px solid var(--DMOOP-border-soft)" }}>
               {isAdmin && (
                 <>
                   <Link href="/admin" onClick={() => { setMenuOpen(false); onMobileClose(); }}
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] text-[var(--reverb-text-primary)] hover:bg-[#faf6ef] transition-colors">
-                    <Shield size={13} className="text-[var(--reverb-accent)]" />
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] text-[var(--DMOOP-text-primary)] hover:bg-[#faf6ef] transition-colors">
+                    <Shield size={13} className="text-[var(--DMOOP-accent)]" />
                     <span className="font-medium">Admin dashboard</span>
                   </Link>
-                  <div className="h-px bg-[var(--reverb-border-soft)] mx-2" />
+                  <div className="h-px bg-[var(--DMOOP-border-soft)] mx-2" />
                 </>
               )}
               <Link href="/settings/integrations" onClick={() => { setMenuOpen(false); onMobileClose(); }}
-                className="flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] text-[var(--reverb-text-primary)] hover:bg-[#faf6ef] transition-colors">
-                <Plug size={13} className="text-[var(--reverb-accent)]" />
+                className="flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] text-[var(--DMOOP-text-primary)] hover:bg-[#faf6ef] transition-colors">
+                <Plug size={13} className="text-[var(--DMOOP-accent)]" />
                 <span className="font-medium">Integrations</span>
               </Link>
-              <div className="h-px bg-[var(--reverb-border-soft)] mx-2" />
-              <button onClick={signOut} className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] text-[var(--reverb-text-primary)] hover:bg-[#faf6ef] transition-colors text-left">
-                <LogOut size={13} className="text-[var(--reverb-text-secondary)]" />
+              <div className="h-px bg-[var(--DMOOP-border-soft)] mx-2" />
+              <button onClick={signOut} className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] text-[var(--DMOOP-text-primary)] hover:bg-[#faf6ef] transition-colors text-left">
+                <LogOut size={13} className="text-[var(--DMOOP-text-secondary)]" />
                 <span className="font-medium">Sign out</span>
               </button>
             </div>
@@ -194,17 +194,17 @@ export default function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
           <button onClick={() => setMenuOpen((o) => !o)}
             className={cn(
               "w-full flex items-center gap-3 rounded-xl px-2.5 py-2 transition-all duration-200",
-              menuOpen ? "bg-white shadow-[var(--reverb-shadow-sm)]" : "hover:bg-white hover:shadow-[var(--reverb-shadow-sm)]"
+              menuOpen ? "bg-white shadow-[var(--DMOOP-shadow-sm)]" : "hover:bg-white hover:shadow-[var(--DMOOP-shadow-sm)]"
             )}>
             <div className="w-8 h-8 rounded-full text-white text-xs flex items-center justify-center font-semibold shrink-0"
-              style={{ background: "var(--reverb-gradient-accent)", boxShadow: "var(--reverb-shadow-sm)" }}>
+              style={{ background: "var(--DMOOP-gradient-accent)", boxShadow: "var(--DMOOP-shadow-sm)" }}>
               {initials}
             </div>
             <div className="flex-1 min-w-0 text-left">
-              <p className="text-[13px] font-semibold text-[var(--reverb-text-primary)] truncate">{user?.name ?? "Loading…"}</p>
-              <p className="text-[10.5px] text-[var(--reverb-text-tertiary)] truncate">{user?.email}</p>
+              <p className="text-[13px] font-semibold text-[var(--DMOOP-text-primary)] truncate">{user?.name ?? "Loading…"}</p>
+              <p className="text-[10.5px] text-[var(--DMOOP-text-tertiary)] truncate">{user?.email}</p>
             </div>
-            <ChevronUp size={13} className={cn("text-[var(--reverb-text-secondary)] transition-transform duration-200", !menuOpen && "rotate-180")} />
+            <ChevronUp size={13} className={cn("text-[var(--DMOOP-text-secondary)] transition-transform duration-200", !menuOpen && "rotate-180")} />
           </button>
         </div>
       </aside>

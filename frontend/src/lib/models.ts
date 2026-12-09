@@ -1,8 +1,8 @@
 export type ModelId =
-  | "reverb-apex"
-  | "reverb-core"
-  | "reverb-pulse"
-  | "reverb-tuned";
+  | "DMOOP-apex"
+  | "DMOOP-core"
+  | "DMOOP-pulse"
+  | "DMOOP-tuned";
 
 export interface Model {
   id: ModelId;
@@ -17,7 +17,7 @@ export interface Model {
 
 export const MODELS: Model[] = [
   {
-    id: "reverb-apex",
+    id: "DMOOP-apex",
     name: "Apex",
     label: "Apex",
     description: "Flagship intelligence. Designed for executive-level strategy, complex multi-channel briefs, and deep competitive analysis.",
@@ -27,7 +27,7 @@ export const MODELS: Model[] = [
     glow: "from-violet-500/20 to-fuchsia-500/20",
   },
   {
-    id: "reverb-core",
+    id: "DMOOP-core",
     name: "Core",
     label: "Core",
     description: "The balanced workhorse. Calibrated for daily campaign generation, trend analysis, and content strategy.",
@@ -37,7 +37,7 @@ export const MODELS: Model[] = [
     glow: "from-[#d8593a]/25 to-[#b03e21]/25",
   },
   {
-    id: "reverb-pulse",
+    id: "DMOOP-pulse",
     name: "Pulse",
     label: "Pulse",
     description: "Sub-second responses for quick ad copy, subject lines, and high-volume content iteration.",
@@ -46,7 +46,7 @@ export const MODELS: Model[] = [
     glow: "from-emerald-500/20 to-teal-500/20",
   },
   {
-    id: "reverb-tuned",
+    id: "DMOOP-tuned",
     name: "Tuned",
     label: "Tuned",
     description: "Your fine-tuned model — trained on your brand voice and approved campaign data. Available after running the Kaggle pipeline.",
@@ -57,7 +57,7 @@ export const MODELS: Model[] = [
   },
 ];
 
-export const DEFAULT_MODEL: ModelId = "reverb-core";
+export const DEFAULT_MODEL: ModelId = "DMOOP-core";
 
 export function getModel(id: ModelId): Model {
   return MODELS.find((m) => m.id === id) ?? MODELS[1];

@@ -367,23 +367,23 @@ export default function AdminPage() {
   useEffect(() => { if (tab === "apikeys") loadApiKeys(); }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="min-h-screen" style={{ background: "var(--reverb-bg-app)" }}>
+    <div className="min-h-screen" style={{ background: "var(--DMOOP-bg-app)" }}>
       {/* Top bar */}
-      <header className="sticky top-0 z-20 border-b border-[var(--reverb-border-soft)] bg-white/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 border-b border-[var(--DMOOP-border-soft)] bg-white/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <Link href="/" className="flex items-center gap-1.5 text-[12.5px] text-[var(--reverb-text-secondary)] hover:text-[var(--reverb-text-primary)] transition-colors shrink-0">
+            <Link href="/" className="flex items-center gap-1.5 text-[12.5px] text-[var(--DMOOP-text-secondary)] hover:text-[var(--DMOOP-text-primary)] transition-colors shrink-0">
               <ArrowLeft size={15} />
               <span className="hidden sm:inline">Back to chat</span>
             </Link>
-            <span className="h-4 w-px bg-[var(--reverb-border-soft)] hidden sm:block" />
-            <span className="font-semibold tracking-tight text-[var(--reverb-accent)] text-lg">Reverb</span>
-            <span className="text-[9.5px] sm:text-[10px] font-bold tracking-[0.12em] text-[var(--reverb-accent)] uppercase px-1.5 sm:px-2 py-0.5 rounded-md shrink-0" style={{ background: "rgba(193,74,42,0.1)" }}>
+            <span className="h-4 w-px bg-[var(--DMOOP-border-soft)] hidden sm:block" />
+            <span className="font-semibold tracking-tight text-[var(--DMOOP-accent)] text-lg">DMOOP</span>
+            <span className="text-[9.5px] sm:text-[10px] font-bold tracking-[0.12em] text-[var(--DMOOP-accent)] uppercase px-1.5 sm:px-2 py-0.5 rounded-md shrink-0" style={{ background: "rgba(193,74,42,0.1)" }}>
               Admin
             </span>
           </div>
           <button onClick={load} disabled={loading}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[13px] font-medium text-[var(--reverb-text-secondary)] transition-all duration-200 hover:bg-white hover:shadow-[var(--reverb-shadow-sm)] hover:text-[var(--reverb-text-primary)] active:scale-95 shrink-0">
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[13px] font-medium text-[var(--DMOOP-text-secondary)] transition-all duration-200 hover:bg-white hover:shadow-[var(--DMOOP-shadow-sm)] hover:text-[var(--DMOOP-text-primary)] active:scale-95 shrink-0">
             <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
             <span className="hidden sm:inline">Refresh</span>
           </button>
@@ -392,14 +392,14 @@ export default function AdminPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {/* Headline */}
-        <div className="mb-5 reverb-fade-in">
-          <h1 className="text-[22px] sm:text-[28px] font-semibold tracking-tight text-[var(--reverb-text-primary)]">Admin Dashboard</h1>
-          <p className="text-[12.5px] sm:text-[13.5px] text-[var(--reverb-text-secondary)] mt-1">All user activity + live marketing intel. Visible only to admins.</p>
+        <div className="mb-5 DMOOP-fade-in">
+          <h1 className="text-[22px] sm:text-[28px] font-semibold tracking-tight text-[var(--DMOOP-text-primary)]">Admin Dashboard</h1>
+          <p className="text-[12.5px] sm:text-[13.5px] text-[var(--DMOOP-text-secondary)] mt-1">All user activity + live marketing intel. Visible only to admins.</p>
         </div>
 
         {/* Tabs — horizontally scrollable on mobile so all 5 fit any screen.
             Labels shorten on small screens, scrollbar hidden via utility class. */}
-        <div className="flex items-center gap-0.5 sm:gap-1 mb-6 border-b border-[var(--reverb-border-soft)] overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 reverb-no-scrollbar">
+        <div className="flex items-center gap-0.5 sm:gap-1 mb-6 border-b border-[var(--DMOOP-border-soft)] overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 DMOOP-no-scrollbar">
           {[
             { key: "prompts" as const, label: "User Prompts", short: "Prompts", icon: MessageSquare },
             { key: "users" as const, label: "Users", short: "Users", icon: Users },
@@ -412,8 +412,8 @@ export default function AdminPage() {
               className={cn(
                 "flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 -mb-px text-[12px] sm:text-[13px] font-semibold border-b-2 transition-all duration-200 shrink-0 whitespace-nowrap",
                 tab === t.key
-                  ? "text-[var(--reverb-accent)] border-[var(--reverb-accent)]"
-                  : "text-[var(--reverb-text-secondary)] border-transparent hover:text-[var(--reverb-text-primary)]"
+                  ? "text-[var(--DMOOP-accent)] border-[var(--DMOOP-accent)]"
+                  : "text-[var(--DMOOP-text-secondary)] border-transparent hover:text-[var(--DMOOP-text-primary)]"
               )}>
               <t.icon size={13} strokeWidth={2.2} />
               <span className="sm:hidden">{t.short}</span>
@@ -433,54 +433,54 @@ export default function AdminPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-6 sm:mb-7">
           {/* Top intents */}
-          <div className="rounded-2xl p-5" style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-3">Top intents</p>
+          <div className="rounded-2xl p-5" style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-3">Top intents</p>
             <div className="flex flex-col gap-2">
               {(stats?.by_intent ?? []).slice(0, 7).map((b) => (
                 <div key={b.intent} className="flex items-center justify-between text-[13px]">
-                  <span className="text-[var(--reverb-text-primary)] font-medium">{b.intent.replace("_", " ")}</span>
-                  <span className="text-[var(--reverb-text-secondary)] font-mono">{b.count}</span>
+                  <span className="text-[var(--DMOOP-text-primary)] font-medium">{b.intent.replace("_", " ")}</span>
+                  <span className="text-[var(--DMOOP-text-secondary)] font-mono">{b.count}</span>
                 </div>
               ))}
-              {(stats?.by_intent ?? []).length === 0 && <p className="text-[12px] text-[var(--reverb-text-tertiary)]">No data yet</p>}
+              {(stats?.by_intent ?? []).length === 0 && <p className="text-[12px] text-[var(--DMOOP-text-tertiary)]">No data yet</p>}
             </div>
           </div>
 
           {/* Top users */}
-          <div className="md:col-span-2 rounded-2xl p-5" style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-3">Most active users</p>
+          <div className="md:col-span-2 rounded-2xl p-5" style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-3">Most active users</p>
             <div className="flex flex-col gap-1.5">
               {(stats?.by_user ?? []).slice(0, 7).map((b) => (
                 <button key={b.user_email} onClick={() => setEmailFilter(b.user_email)}
                   className="flex items-center justify-between gap-3 text-[13px] py-1.5 px-2 rounded-lg hover:bg-[#faf6ef] transition-colors text-left">
-                  <span className="text-[var(--reverb-text-primary)] font-medium truncate">{b.user_email}</span>
+                  <span className="text-[var(--DMOOP-text-primary)] font-medium truncate">{b.user_email}</span>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-[var(--reverb-text-secondary)] font-mono">{b.count}</span>
-                    <span className="text-[11px] text-[var(--reverb-text-tertiary)]">
+                    <span className="text-[var(--DMOOP-text-secondary)] font-mono">{b.count}</span>
+                    <span className="text-[11px] text-[var(--DMOOP-text-tertiary)]">
                       {new Date(b.last_activity).toLocaleDateString()}
                     </span>
                   </div>
                 </button>
               ))}
-              {(stats?.by_user ?? []).length === 0 && <p className="text-[12px] text-[var(--reverb-text-tertiary)]">No data yet</p>}
+              {(stats?.by_user ?? []).length === 0 && <p className="text-[12px] text-[var(--DMOOP-text-tertiary)]">No data yet</p>}
             </div>
           </div>
         </div>
 
         {/* Interactions table */}
-        <div className="rounded-2xl overflow-hidden" style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
-          <div className="px-4 sm:px-5 py-3.5 border-b border-[var(--reverb-border-soft)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)]">
-              All prompts <span className="text-[var(--reverb-text-tertiary)] font-normal">· {total}</span>
+        <div className="rounded-2xl overflow-hidden" style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
+          <div className="px-4 sm:px-5 py-3.5 border-b border-[var(--DMOOP-border-soft)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)]">
+              All prompts <span className="text-[var(--DMOOP-text-tertiary)] font-normal">· {total}</span>
             </p>
             <div className="flex items-center gap-2 flex-wrap">
               <div className="relative flex-1 sm:flex-initial min-w-[140px]">
-                <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--reverb-text-tertiary)]" />
+                <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--DMOOP-text-tertiary)]" />
                 <input value={emailFilter} onChange={(e) => setEmailFilter(e.target.value)} placeholder="Filter by email…" onKeyDown={(e) => e.key === "Enter" && load()}
-                  className="h-8 w-full sm:w-44 pl-7 pr-2.5 rounded-md text-[12px] bg-white border border-[var(--reverb-border-soft)] focus:outline-none focus:border-[var(--reverb-accent)]" />
+                  className="h-8 w-full sm:w-44 pl-7 pr-2.5 rounded-md text-[12px] bg-white border border-[var(--DMOOP-border-soft)] focus:outline-none focus:border-[var(--DMOOP-accent)]" />
               </div>
               <select value={intentFilter} onChange={(e) => { setIntentFilter(e.target.value); }}
-                className="h-8 px-2 rounded-md text-[12px] bg-white border border-[var(--reverb-border-soft)] focus:outline-none focus:border-[var(--reverb-accent)]">
+                className="h-8 px-2 rounded-md text-[12px] bg-white border border-[var(--DMOOP-border-soft)] focus:outline-none focus:border-[var(--DMOOP-accent)]">
                 <option value="">All intents</option>
                 <option value="ad_copy">Ad copy</option>
                 <option value="email">Email</option>
@@ -496,32 +496,32 @@ export default function AdminPage() {
                 <option value="orm">ORM</option>
                 <option value="general">General</option>
               </select>
-              <button onClick={load} className="h-8 px-3 rounded-md text-[12px] reverb-btn-primary font-semibold">Apply</button>
+              <button onClick={load} className="h-8 px-3 rounded-md text-[12px] DMOOP-btn-primary font-semibold">Apply</button>
             </div>
           </div>
-          <div className="max-h-[600px] overflow-y-auto reverb-scroll">
+          <div className="max-h-[600px] overflow-y-auto DMOOP-scroll">
             {items.length === 0 && !loading && (
-              <p className="text-center text-[13px] text-[var(--reverb-text-tertiary)] py-12">No prompts match.</p>
+              <p className="text-center text-[13px] text-[var(--DMOOP-text-tertiary)] py-12">No prompts match.</p>
             )}
             {items.map((item) => (
               <button key={item.id} onClick={() => setSelected(item)}
-                className="w-full px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--reverb-border-soft)] last:border-0 hover:bg-[#faf6ef] transition-colors text-left flex items-center gap-3 sm:gap-4">
+                className="w-full px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--DMOOP-border-soft)] last:border-0 hover:bg-[#faf6ef] transition-colors text-left flex items-center gap-3 sm:gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 sm:gap-2 mb-1 flex-wrap">
-                    <span className="text-[11.5px] font-semibold text-[var(--reverb-text-primary)] truncate max-w-[160px]">{item.user_email ?? "anonymous"}</span>
+                    <span className="text-[11.5px] font-semibold text-[var(--DMOOP-text-primary)] truncate max-w-[160px]">{item.user_email ?? "anonymous"}</span>
                     {item.intent && (
-                      <span className="text-[9.5px] sm:text-[10px] px-1.5 py-0.5 rounded-md bg-[#f5f1ea] text-[var(--reverb-text-secondary)] font-medium uppercase tracking-wide">
+                      <span className="text-[9.5px] sm:text-[10px] px-1.5 py-0.5 rounded-md bg-[#f5f1ea] text-[var(--DMOOP-text-secondary)] font-medium uppercase tracking-wide">
                         {item.intent.replace("_", " ")}
                       </span>
                     )}
                     {item.web_search_used && <Globe size={10} className="text-blue-500" />}
-                    <span className="text-[10px] sm:text-[10.5px] text-[var(--reverb-text-tertiary)] sm:ml-auto">
+                    <span className="text-[10px] sm:text-[10.5px] text-[var(--DMOOP-text-tertiary)] sm:ml-auto">
                       {new Date(item.created_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                     </span>
                   </div>
-                  <p className="text-[12.5px] sm:text-[13px] text-[var(--reverb-text-primary)] line-clamp-1">{item.user_query}</p>
+                  <p className="text-[12.5px] sm:text-[13px] text-[var(--DMOOP-text-primary)] line-clamp-1">{item.user_query}</p>
                 </div>
-                <ChevronRight size={14} className="text-[var(--reverb-text-tertiary)] shrink-0" />
+                <ChevronRight size={14} className="text-[var(--DMOOP-text-tertiary)] shrink-0" />
               </button>
             ))}
           </div>
@@ -598,28 +598,28 @@ export default function AdminPage() {
 
       {/* Detail drawer */}
       {selected && (
-        <div className="fixed inset-0 z-30 flex items-end sm:items-center justify-center px-0 sm:px-4 reverb-fade-in" onClick={() => setSelected(null)}>
+        <div className="fixed inset-0 z-30 flex items-end sm:items-center justify-center px-0 sm:px-4 DMOOP-fade-in" onClick={() => setSelected(null)}>
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
-          <div className="relative max-w-3xl w-full max-h-[85vh] sm:max-h-[80vh] rounded-t-2xl sm:rounded-2xl overflow-hidden reverb-scale-in"
-            style={{ background: "var(--reverb-gradient-card)", boxShadow: "var(--reverb-shadow-xl)", border: "1px solid var(--reverb-border-soft)" }}
+          <div className="relative max-w-3xl w-full max-h-[85vh] sm:max-h-[80vh] rounded-t-2xl sm:rounded-2xl overflow-hidden DMOOP-scale-in"
+            style={{ background: "var(--DMOOP-gradient-card)", boxShadow: "var(--DMOOP-shadow-xl)", border: "1px solid var(--DMOOP-border-soft)" }}
             onClick={(e) => e.stopPropagation()}>
-            <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--reverb-border-soft)] flex items-center justify-between gap-3">
+            <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--DMOOP-border-soft)] flex items-center justify-between gap-3">
               <div className="flex items-center gap-1.5 sm:gap-2 text-[11.5px] sm:text-[12.5px] min-w-0 flex-wrap">
-                <span className="font-semibold text-[var(--reverb-text-primary)] truncate">{selected.user_email ?? "anonymous"}</span>
-                <span className="text-[var(--reverb-text-tertiary)]">·</span>
-                <span className="text-[var(--reverb-text-secondary)]">{selected.intent ?? "general"}</span>
-                <span className="text-[var(--reverb-text-tertiary)] hidden sm:inline">·</span>
-                <span className="text-[var(--reverb-text-tertiary)] hidden sm:inline">{selected.model}</span>
-                <span className="text-[var(--reverb-text-tertiary)] hidden md:inline">·</span>
-                <span className="text-[var(--reverb-text-tertiary)] hidden md:inline">{new Date(selected.created_at).toLocaleString()}</span>
+                <span className="font-semibold text-[var(--DMOOP-text-primary)] truncate">{selected.user_email ?? "anonymous"}</span>
+                <span className="text-[var(--DMOOP-text-tertiary)]">·</span>
+                <span className="text-[var(--DMOOP-text-secondary)]">{selected.intent ?? "general"}</span>
+                <span className="text-[var(--DMOOP-text-tertiary)] hidden sm:inline">·</span>
+                <span className="text-[var(--DMOOP-text-tertiary)] hidden sm:inline">{selected.model}</span>
+                <span className="text-[var(--DMOOP-text-tertiary)] hidden md:inline">·</span>
+                <span className="text-[var(--DMOOP-text-tertiary)] hidden md:inline">{new Date(selected.created_at).toLocaleString()}</span>
               </div>
-              <button onClick={() => setSelected(null)} className="text-[var(--reverb-text-secondary)] hover:text-[var(--reverb-text-primary)] text-sm font-medium shrink-0">Close</button>
+              <button onClick={() => setSelected(null)} className="text-[var(--DMOOP-text-secondary)] hover:text-[var(--DMOOP-text-primary)] text-sm font-medium shrink-0">Close</button>
             </div>
-            <div className="px-4 sm:px-5 py-4 overflow-y-auto reverb-scroll" style={{ maxHeight: "calc(85vh - 60px)" }}>
-              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-1.5">Prompt</p>
-              <p className="text-[13.5px] sm:text-[14px] text-[var(--reverb-text-primary)] mb-5 whitespace-pre-wrap leading-relaxed">{selected.user_query}</p>
-              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-1.5">Response</p>
-              <p className="text-[13px] sm:text-[13.5px] text-[var(--reverb-text-secondary)] whitespace-pre-wrap leading-[1.7]">{selected.response}</p>
+            <div className="px-4 sm:px-5 py-4 overflow-y-auto DMOOP-scroll" style={{ maxHeight: "calc(85vh - 60px)" }}>
+              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-1.5">Prompt</p>
+              <p className="text-[13.5px] sm:text-[14px] text-[var(--DMOOP-text-primary)] mb-5 whitespace-pre-wrap leading-relaxed">{selected.user_query}</p>
+              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-1.5">Response</p>
+              <p className="text-[13px] sm:text-[13.5px] text-[var(--DMOOP-text-secondary)] whitespace-pre-wrap leading-[1.7]">{selected.response}</p>
             </div>
           </div>
         </div>
@@ -635,14 +635,14 @@ function StatCard({ label, value, icon: Icon, accent }: {
   accent: string;
 }) {
   return (
-    <div className="relative p-5 rounded-2xl overflow-hidden reverb-card">
+    <div className="relative p-5 rounded-2xl overflow-hidden DMOOP-card">
       <div className={`absolute -top-12 -right-12 w-32 h-32 rounded-full bg-gradient-to-br ${accent} opacity-20 blur-2xl`} />
       <div className="relative flex items-start justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-1.5">{label}</p>
-          <p className="text-[30px] font-medium text-[var(--reverb-text-primary)] tracking-tight">{value}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-1.5">{label}</p>
+          <p className="text-[30px] font-medium text-[var(--DMOOP-text-primary)] tracking-tight">{value}</p>
         </div>
-        <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${accent} flex items-center justify-center`} style={{ boxShadow: "var(--reverb-shadow-xs)" }}>
+        <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${accent} flex items-center justify-center`} style={{ boxShadow: "var(--DMOOP-shadow-xs)" }}>
           <Icon size={16} className="text-white" strokeWidth={2.2} />
         </div>
       </div>
@@ -685,22 +685,22 @@ function LearningPanel({
     <>
       {/* Header strip */}
       <div className="rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-        style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
+        style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-            style={{ background: "var(--reverb-gradient-accent)", boxShadow: "var(--reverb-shadow-accent)" }}>
+            style={{ background: "var(--DMOOP-gradient-accent)", boxShadow: "var(--DMOOP-shadow-accent)" }}>
             <Brain size={17} className="text-white" />
           </div>
           <div>
-            <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)]">Self-Learning Loop</p>
-            <p className="text-[11.5px] text-[var(--reverb-text-secondary)] mt-0.5">
+            <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)]">Self-Learning Loop</p>
+            <p className="text-[11.5px] text-[var(--DMOOP-text-secondary)] mt-0.5">
               Thumbs-up promotes responses to retrieval examples. Thumbs-down logs patterns to avoid.
               Retrieval ranks by query similarity + score + recency.
             </p>
           </div>
         </div>
         <button onClick={onRefresh}
-          className="h-9 px-3 rounded-lg text-[12.5px] font-semibold text-[var(--reverb-text-secondary)] hover:bg-white hover:shadow-[var(--reverb-shadow-sm)] hover:text-[var(--reverb-text-primary)] flex items-center gap-2 shrink-0">
+          className="h-9 px-3 rounded-lg text-[12.5px] font-semibold text-[var(--DMOOP-text-secondary)] hover:bg-white hover:shadow-[var(--DMOOP-shadow-sm)] hover:text-[var(--DMOOP-text-primary)] flex items-center gap-2 shrink-0">
           <RefreshCw size={13} /> Refresh
         </button>
       </div>
@@ -715,67 +715,67 @@ function LearningPanel({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
         {/* Positive examples */}
-        <div className="rounded-2xl overflow-hidden" style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
-          <div className="px-4 py-3 border-b border-[var(--reverb-border-soft)] flex items-center justify-between">
+        <div className="rounded-2xl overflow-hidden" style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
+          <div className="px-4 py-3 border-b border-[var(--DMOOP-border-soft)] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ThumbsUp size={13} className="text-emerald-600" />
-              <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)]">High-rated examples · {examples.length}</p>
+              <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)]">High-rated examples · {examples.length}</p>
             </div>
-            <span className="text-[10.5px] text-[var(--reverb-text-tertiary)]">Used in future similar queries</span>
+            <span className="text-[10.5px] text-[var(--DMOOP-text-tertiary)]">Used in future similar queries</span>
           </div>
-          <div className="max-h-[500px] overflow-y-auto reverb-scroll">
+          <div className="max-h-[500px] overflow-y-auto DMOOP-scroll">
             {examples.length === 0 && (
-              <p className="text-center text-[12.5px] text-[var(--reverb-text-tertiary)] py-10">
+              <p className="text-center text-[12.5px] text-[var(--DMOOP-text-tertiary)] py-10">
                 No high-rated examples yet. Thumbs-up responses you like.
               </p>
             )}
             {examples.map((ex) => (
-              <div key={ex.id} className="px-4 py-3 border-b border-[var(--reverb-border-soft)] last:border-0">
+              <div key={ex.id} className="px-4 py-3 border-b border-[var(--DMOOP-border-soft)] last:border-0">
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="text-[9.5px] px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-semibold uppercase tracking-wide">
                     {ex.intent.replace("_", " ")}
                   </span>
-                  <span className="text-[10.5px] font-mono text-[var(--reverb-text-tertiary)]">
+                  <span className="text-[10.5px] font-mono text-[var(--DMOOP-text-tertiary)]">
                     score {ex.score} · used {ex.usage_count}×
                   </span>
-                  <span className="text-[10.5px] text-[var(--reverb-text-tertiary)] ml-auto">
+                  <span className="text-[10.5px] text-[var(--DMOOP-text-tertiary)] ml-auto">
                     {new Date(ex.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                   </span>
                 </div>
-                <p className="text-[12.5px] text-[var(--reverb-text-primary)] line-clamp-2">{ex.query_summary}</p>
+                <p className="text-[12.5px] text-[var(--DMOOP-text-primary)] line-clamp-2">{ex.query_summary}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Negative patterns */}
-        <div className="rounded-2xl overflow-hidden" style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
-          <div className="px-4 py-3 border-b border-[var(--reverb-border-soft)] flex items-center justify-between">
+        <div className="rounded-2xl overflow-hidden" style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
+          <div className="px-4 py-3 border-b border-[var(--DMOOP-border-soft)] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ThumbsDown size={13} className="text-rose-500" />
-              <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)]">Patterns to avoid · {negatives.length}</p>
+              <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)]">Patterns to avoid · {negatives.length}</p>
             </div>
-            <span className="text-[10.5px] text-[var(--reverb-text-tertiary)]">Future responses steer clear</span>
+            <span className="text-[10.5px] text-[var(--DMOOP-text-tertiary)]">Future responses steer clear</span>
           </div>
-          <div className="max-h-[500px] overflow-y-auto reverb-scroll">
+          <div className="max-h-[500px] overflow-y-auto DMOOP-scroll">
             {negatives.length === 0 && (
-              <p className="text-center text-[12.5px] text-[var(--reverb-text-tertiary)] py-10">
+              <p className="text-center text-[12.5px] text-[var(--DMOOP-text-tertiary)] py-10">
                 No flagged patterns yet. Thumbs-down responses that miss the mark.
               </p>
             )}
             {negatives.map((n) => (
-              <div key={n.id} className="px-4 py-3 border-b border-[var(--reverb-border-soft)] last:border-0">
+              <div key={n.id} className="px-4 py-3 border-b border-[var(--DMOOP-border-soft)] last:border-0">
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="text-[9.5px] px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700 font-semibold uppercase tracking-wide">
                     {n.intent.replace("_", " ")}
                   </span>
-                  <span className="text-[10.5px] text-[var(--reverb-text-tertiary)] ml-auto">
+                  <span className="text-[10.5px] text-[var(--DMOOP-text-tertiary)] ml-auto">
                     {new Date(n.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                   </span>
                 </div>
-                <p className="text-[12.5px] text-[var(--reverb-text-primary)] line-clamp-2">{n.query_text}</p>
+                <p className="text-[12.5px] text-[var(--DMOOP-text-primary)] line-clamp-2">{n.query_text}</p>
                 {n.reason && (
-                  <p className="text-[11px] text-[var(--reverb-text-tertiary)] mt-1 italic">— {n.reason}</p>
+                  <p className="text-[11px] text-[var(--DMOOP-text-tertiary)] mt-1 italic">— {n.reason}</p>
                 )}
               </div>
             ))}
@@ -799,12 +799,12 @@ function MiniStat({ label, value, icon: Icon, accent }: {
     rose:    { bg: "from-rose-500/15 to-red-500/15",        text: "text-rose-700" },
   };
   return (
-    <div className="relative p-4 rounded-2xl overflow-hidden reverb-card">
+    <div className="relative p-4 rounded-2xl overflow-hidden DMOOP-card">
       <div className={`absolute -top-8 -right-8 w-24 h-24 rounded-full bg-gradient-to-br ${colors[accent].bg} blur-2xl pointer-events-none`} />
       <div className="relative flex items-start justify-between gap-2">
         <div>
-          <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-1">{label}</p>
-          <p className="text-[22px] font-semibold text-[var(--reverb-text-primary)] tracking-tight">{value}</p>
+          <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-1">{label}</p>
+          <p className="text-[22px] font-semibold text-[var(--DMOOP-text-primary)] tracking-tight">{value}</p>
         </div>
         <Icon size={14} className={colors[accent].text} strokeWidth={2.2} />
       </div>
@@ -866,21 +866,21 @@ function IntelPanel({
     <>
       {/* Automation status strip */}
       <div className="rounded-2xl p-4 sm:p-5 mb-5"
-        style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
+        style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-              style={{ background: "var(--reverb-gradient-accent)", boxShadow: "var(--reverb-shadow-accent)" }}>
+              style={{ background: "var(--DMOOP-gradient-accent)", boxShadow: "var(--DMOOP-shadow-accent)" }}>
               <Radar size={17} className="text-white" />
             </div>
             <div>
-              <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)] flex items-center gap-2">
+              <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)] flex items-center gap-2">
                 Fully-automated marketing intel pipeline
                 <span className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live
                 </span>
               </p>
-              <p className="text-[11.5px] text-[var(--reverb-text-secondary)] mt-0.5">
+              <p className="text-[11.5px] text-[var(--DMOOP-text-secondary)] mt-0.5">
                 Tavily scrapes 130+ marketing queries across <strong>13 asset types</strong> every 6 hours.
                 Groq converts new intel → training pairs every 6 hours, feeding the Tuned model.
               </p>
@@ -888,11 +888,11 @@ function IntelPanel({
           </div>
           <div className="flex gap-2 shrink-0">
             <button onClick={triggerScrape} disabled={scraping}
-              className="h-9 px-3.5 rounded-lg reverb-btn-primary text-[12.5px] font-semibold flex items-center justify-center gap-2">
+              className="h-9 px-3.5 rounded-lg DMOOP-btn-primary text-[12.5px] font-semibold flex items-center justify-center gap-2">
               {scraping ? <><RefreshCw size={13} className="animate-spin" /> Scraping…</> : <><Radar size={13} /> Scrape now</>}
             </button>
             <button onClick={triggerConvert} disabled={converting}
-              className="h-9 px-3.5 rounded-lg text-[12.5px] font-semibold flex items-center justify-center gap-2 bg-white border border-[var(--reverb-border-soft)] hover:bg-[#faf6ef] text-[var(--reverb-text-primary)]">
+              className="h-9 px-3.5 rounded-lg text-[12.5px] font-semibold flex items-center justify-center gap-2 bg-white border border-[var(--DMOOP-border-soft)] hover:bg-[#faf6ef] text-[var(--DMOOP-text-primary)]">
               {converting ? <><RefreshCw size={13} className="animate-spin" /> Converting…</> : <><Brain size={13} /> Convert now</>}
             </button>
           </div>
@@ -901,20 +901,20 @@ function IntelPanel({
         {/* Pipeline KPIs — text sizes shrink on mobile so 3-col layout
             stays readable at 320px. Subtitle wraps to new line via flex-col. */}
         {totals && (
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-4 pt-4 border-t border-[var(--reverb-border-soft)]">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-4 pt-4 border-t border-[var(--DMOOP-border-soft)]">
             <div className="text-center">
-              <p className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] leading-tight">Intel scraped</p>
-              <p className="text-[16px] sm:text-[22px] font-semibold text-[var(--reverb-text-primary)] tracking-tight mt-0.5">{totals.intel_total.toLocaleString()}</p>
+              <p className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] leading-tight">Intel scraped</p>
+              <p className="text-[16px] sm:text-[22px] font-semibold text-[var(--DMOOP-text-primary)] tracking-tight mt-0.5">{totals.intel_total.toLocaleString()}</p>
             </div>
             <div className="text-center">
-              <p className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] leading-tight">Pending convert</p>
+              <p className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] leading-tight">Pending convert</p>
               <p className="text-[16px] sm:text-[22px] font-semibold text-amber-600 tracking-tight mt-0.5">{totals.intel_pending_conversion.toLocaleString()}</p>
             </div>
             <div className="text-center">
-              <p className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] leading-tight">Training pairs</p>
+              <p className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] leading-tight">Training pairs</p>
               <p className="text-[16px] sm:text-[22px] font-semibold text-emerald-600 tracking-tight mt-0.5">{totals.training_pairs_total.toLocaleString()}</p>
               {(totals.training_pairs_original ?? 0) > 0 && (
-                <p className="text-[9px] sm:text-[10px] text-[var(--reverb-text-tertiary)] mt-0.5 leading-tight">
+                <p className="text-[9px] sm:text-[10px] text-[var(--DMOOP-text-tertiary)] mt-0.5 leading-tight">
                   <span className="text-emerald-700 font-semibold">{(totals.training_pairs_original ?? 0).toLocaleString()}</span> orig
                   {(totals.training_pairs_evolved ?? 0) > 0 && (
                     <> · <span className="text-violet-700 font-semibold">{(totals.training_pairs_evolved ?? 0).toLocaleString()}</span> evolved</>
@@ -929,8 +929,8 @@ function IntelPanel({
       {/* Asset type breakdown */}
       {Object.keys(breakdown).length > 0 && (
         <div className="rounded-2xl p-4 mb-5"
-          style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-3">Coverage by asset type</p>
+          style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-3">Coverage by asset type</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
             {Object.entries(ASSET_TYPE_LABELS).map(([k, meta]) => {
               const stats = breakdown[k] ?? { total: 0, converted: 0, pending: 0 };
@@ -941,19 +941,19 @@ function IntelPanel({
                   className={cn(
                     "text-left p-2.5 rounded-xl border transition-all duration-150",
                     isActive
-                      ? "border-[var(--reverb-accent)] bg-[#fef9f3]"
-                      : "border-[var(--reverb-border-soft)] bg-white hover:bg-[#faf6ef]"
+                      ? "border-[var(--DMOOP-accent)] bg-[#fef9f3]"
+                      : "border-[var(--DMOOP-border-soft)] bg-white hover:bg-[#faf6ef]"
                   )}>
                   <div className="flex items-center gap-1.5 mb-1">
                     <span className="text-[13px]">{meta.emoji}</span>
-                    <span className="text-[11.5px] font-semibold text-[var(--reverb-text-primary)] truncate">{meta.label}</span>
+                    <span className="text-[11.5px] font-semibold text-[var(--DMOOP-text-primary)] truncate">{meta.label}</span>
                   </div>
-                  <p className="text-[16px] font-semibold text-[var(--reverb-text-primary)] leading-none">{stats.total}</p>
+                  <p className="text-[16px] font-semibold text-[var(--DMOOP-text-primary)] leading-none">{stats.total}</p>
                   <div className="mt-1.5 flex items-center gap-1.5 text-[10px]">
                     <div className="flex-1 h-1 rounded-full bg-[#f0e7d8] overflow-hidden">
                       <div className="h-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
                     </div>
-                    <span className="text-[var(--reverb-text-tertiary)] font-mono">{pct}%</span>
+                    <span className="text-[var(--DMOOP-text-tertiary)] font-mono">{pct}%</span>
                   </div>
                 </button>
               );
@@ -964,15 +964,15 @@ function IntelPanel({
 
       {/* Run metadata + filters */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div className="flex flex-col gap-1 text-[11.5px] text-[var(--reverb-text-secondary)]">
+        <div className="flex flex-col gap-1 text-[11.5px] text-[var(--DMOOP-text-secondary)]">
           {lastRun && (
             <div className="flex items-center gap-1.5 flex-wrap">
               <Clock size={11} />
               <span>Last scrape {new Date(lastRun.started_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
-              <span className="text-[var(--reverb-text-tertiary)]">·</span>
+              <span className="text-[var(--DMOOP-text-tertiary)]">·</span>
               <span className="font-semibold text-emerald-600">+{lastRun.items_added}</span>
-              <span className="text-[var(--reverb-text-tertiary)]">added</span>
-              <span className="text-[var(--reverb-text-tertiary)]">·</span>
+              <span className="text-[var(--DMOOP-text-tertiary)]">added</span>
+              <span className="text-[var(--DMOOP-text-tertiary)]">·</span>
               <span>{lastRun.items_skipped} dedup&apos;d</span>
             </div>
           )}
@@ -980,20 +980,20 @@ function IntelPanel({
             <div className="flex items-center gap-1.5 flex-wrap">
               <Brain size={11} />
               <span>Last convert {new Date(lastConversion.started_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
-              <span className="text-[var(--reverb-text-tertiary)]">·</span>
+              <span className="text-[var(--DMOOP-text-tertiary)]">·</span>
               <span className="font-semibold text-emerald-600">+{lastConversion.pairs_created} pairs</span>
-              <span className="text-[var(--reverb-text-tertiary)]">·</span>
+              <span className="text-[var(--DMOOP-text-tertiary)]">·</span>
               <span>{lastConversion.intel_processed} processed</span>
             </div>
           )}
         </div>
         <div className="flex gap-2 flex-wrap">
           <select value={intelAssetType} onChange={(e) => setIntelAssetType(e.target.value)}
-            className="h-8 px-3 rounded-md text-[12.5px] bg-white border border-[var(--reverb-border-soft)] focus:outline-none focus:border-[var(--reverb-accent)]">
+            className="h-8 px-3 rounded-md text-[12.5px] bg-white border border-[var(--DMOOP-border-soft)] focus:outline-none focus:border-[var(--DMOOP-accent)]">
             {ASSET_TYPE_FILTERS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
           </select>
           <select value={intelCategory} onChange={(e) => setIntelCategory(e.target.value)}
-            className="h-8 px-3 rounded-md text-[12.5px] bg-white border border-[var(--reverb-border-soft)] focus:outline-none focus:border-[var(--reverb-accent)]">
+            className="h-8 px-3 rounded-md text-[12.5px] bg-white border border-[var(--DMOOP-border-soft)] focus:outline-none focus:border-[var(--DMOOP-accent)]">
             {INTEL_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
           </select>
         </div>
@@ -1002,8 +1002,8 @@ function IntelPanel({
       {/* Intel cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {intel.length === 0 && (
-          <div className="col-span-full text-center py-12 text-[13px] text-[var(--reverb-text-tertiary)] rounded-2xl"
-            style={{ background: "var(--reverb-gradient-card)", border: "1px dashed var(--reverb-border-soft)" }}>
+          <div className="col-span-full text-center py-12 text-[13px] text-[var(--DMOOP-text-tertiary)] rounded-2xl"
+            style={{ background: "var(--DMOOP-gradient-card)", border: "1px dashed var(--DMOOP-border-soft)" }}>
             No intel scraped yet. Click <strong>Scrape now</strong> above to prime the data.
           </div>
         )}
@@ -1011,12 +1011,12 @@ function IntelPanel({
           const meta = ASSET_TYPE_LABELS[i.asset_type ?? "article"] ?? ASSET_TYPE_LABELS.article;
           return (
             <a key={i.id} href={i.url} target="_blank" rel="noopener noreferrer"
-              className="group block p-4 rounded-2xl overflow-hidden reverb-card">
+              className="group block p-4 rounded-2xl overflow-hidden DMOOP-card">
               <div className="flex items-center gap-2 mb-2 flex-wrap">
                 <span className={cn("text-[9.5px] px-1.5 py-0.5 rounded-md font-semibold uppercase tracking-wide inline-flex items-center gap-1", meta.color)}>
                   <span>{meta.emoji}</span> {meta.label}
                 </span>
-                <span className="text-[9.5px] px-1.5 py-0.5 rounded-md bg-[#f5f1ea] text-[var(--reverb-text-secondary)] font-semibold uppercase tracking-wide">
+                <span className="text-[9.5px] px-1.5 py-0.5 rounded-md bg-[#f5f1ea] text-[var(--DMOOP-text-secondary)] font-semibold uppercase tracking-wide">
                   {i.category.replace("_", " ")}
                 </span>
                 {i.converted_to_training && (
@@ -1025,19 +1025,19 @@ function IntelPanel({
                   </span>
                 )}
                 {i.source && (
-                  <span className="text-[10.5px] text-[var(--reverb-text-tertiary)]">{i.source}</span>
+                  <span className="text-[10.5px] text-[var(--DMOOP-text-tertiary)]">{i.source}</span>
                 )}
-                <span className="text-[10.5px] text-[var(--reverb-text-tertiary)] ml-auto">
+                <span className="text-[10.5px] text-[var(--DMOOP-text-tertiary)] ml-auto">
                   {new Date(i.scraped_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                 </span>
               </div>
-              <p className="text-[14px] font-semibold text-[var(--reverb-text-primary)] mb-1.5 leading-snug line-clamp-2 group-hover:text-[var(--reverb-accent)] transition-colors">
+              <p className="text-[14px] font-semibold text-[var(--DMOOP-text-primary)] mb-1.5 leading-snug line-clamp-2 group-hover:text-[var(--DMOOP-accent)] transition-colors">
                 {i.title}
               </p>
               {i.summary && (
-                <p className="text-[12px] text-[var(--reverb-text-secondary)] line-clamp-3 leading-relaxed">{i.summary}</p>
+                <p className="text-[12px] text-[var(--DMOOP-text-secondary)] line-clamp-3 leading-relaxed">{i.summary}</p>
               )}
-              <div className="flex items-center gap-1 mt-2.5 text-[11px] text-[var(--reverb-text-tertiary)] group-hover:text-[var(--reverb-accent)] transition-colors">
+              <div className="flex items-center gap-1 mt-2.5 text-[11px] text-[var(--DMOOP-text-tertiary)] group-hover:text-[var(--DMOOP-accent)] transition-colors">
                 <ExternalLink size={10} /> Open source
               </div>
             </a>
@@ -1076,26 +1076,26 @@ function SafetyPanel({
     <>
       {/* Header strip */}
       <div className="rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-        style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
+        style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-            style={{ background: "var(--reverb-gradient-accent)", boxShadow: "var(--reverb-shadow-accent)" }}>
+            style={{ background: "var(--DMOOP-gradient-accent)", boxShadow: "var(--DMOOP-shadow-accent)" }}>
             <ShieldCheck size={17} className="text-white" />
           </div>
           <div>
-            <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)] flex items-center gap-2">
+            <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)] flex items-center gap-2">
               Responsible-AI guardrails
               <span className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live
               </span>
             </p>
-            <p className="text-[11.5px] text-[var(--reverb-text-secondary)] mt-0.5">
+            <p className="text-[11.5px] text-[var(--DMOOP-text-secondary)] mt-0.5">
               Llama Guard 4 moderation on every chat in/out · prompt-injection detection (regex + LLM judge) · client-side PII redaction on brand uploads.
             </p>
           </div>
         </div>
         <button onClick={onRefresh}
-          className="h-9 px-3 rounded-lg text-[12.5px] font-semibold text-[var(--reverb-text-secondary)] hover:bg-white hover:shadow-[var(--reverb-shadow-sm)] hover:text-[var(--reverb-text-primary)] flex items-center gap-2 shrink-0">
+          className="h-9 px-3 rounded-lg text-[12.5px] font-semibold text-[var(--DMOOP-text-secondary)] hover:bg-white hover:shadow-[var(--DMOOP-shadow-sm)] hover:text-[var(--DMOOP-text-primary)] flex items-center gap-2 shrink-0">
           <RefreshCw size={13} /> Refresh
         </button>
       </div>
@@ -1110,14 +1110,14 @@ function SafetyPanel({
 
       {/* Filter */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <p className="text-[12.5px] text-[var(--reverb-text-secondary)]">
+        <p className="text-[12.5px] text-[var(--DMOOP-text-secondary)]">
           {incidents.length} {incidents.length === 1 ? "incident" : "incidents"} shown
           {health?.last_incident_at && (
             <> · most recent {new Date(health.last_incident_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</>
           )}
         </p>
         <select value={kindFilter} onChange={(e) => setKindFilter(e.target.value)}
-          className="h-8 px-3 rounded-md text-[12.5px] bg-white border border-[var(--reverb-border-soft)] focus:outline-none focus:border-[var(--reverb-accent)]">
+          className="h-8 px-3 rounded-md text-[12.5px] bg-white border border-[var(--DMOOP-border-soft)] focus:outline-none focus:border-[var(--DMOOP-accent)]">
           <option value="">All event types</option>
           {Object.entries(SAFETY_KIND_LABELS).map(([k, v]) => (
             <option key={k} value={k}>{v.emoji} {v.label}</option>
@@ -1127,9 +1127,9 @@ function SafetyPanel({
 
       {/* Incident feed */}
       <div className="rounded-2xl overflow-hidden"
-        style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
+        style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
         {incidents.length === 0 && (
-          <div className="text-center py-12 px-4 text-[13px] text-[var(--reverb-text-tertiary)]">
+          <div className="text-center py-12 px-4 text-[13px] text-[var(--DMOOP-text-tertiary)]">
             <ShieldCheck size={28} className="mx-auto mb-2 text-emerald-500" />
             No incidents recorded. The guardrails are watching every chat — when something gets caught, it shows up here.
           </div>
@@ -1138,7 +1138,7 @@ function SafetyPanel({
           const meta = SAFETY_KIND_LABELS[inc.kind] ?? { label: inc.kind, emoji: "•", color: "bg-slate-100 text-slate-700", icon: Shield };
           const Icon = meta.icon;
           return (
-            <div key={inc.id} className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--reverb-border-soft)] last:border-0">
+            <div key={inc.id} className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--DMOOP-border-soft)] last:border-0">
               <div className="flex items-start gap-3">
                 <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center shrink-0", meta.color)}>
                   <Icon size={14} strokeWidth={2.2} />
@@ -1158,21 +1158,21 @@ function SafetyPanel({
                       {inc.action_taken}
                     </span>
                     {(inc.categories ?? []).map((c) => (
-                      <span key={c} className="text-[10px] px-1.5 py-0.5 rounded-md font-mono bg-[#f5f1ea] text-[var(--reverb-text-secondary)]">
+                      <span key={c} className="text-[10px] px-1.5 py-0.5 rounded-md font-mono bg-[#f5f1ea] text-[var(--DMOOP-text-secondary)]">
                         {c}
                       </span>
                     ))}
-                    <span className="text-[10.5px] text-[var(--reverb-text-tertiary)] ml-auto">
+                    <span className="text-[10.5px] text-[var(--DMOOP-text-tertiary)] ml-auto">
                       {new Date(inc.occurred_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                     </span>
                   </div>
                   {inc.user_email && (
-                    <p className="text-[11.5px] text-[var(--reverb-text-secondary)] mb-0.5 truncate">
-                      {inc.user_email}{inc.model ? <span className="text-[var(--reverb-text-tertiary)]"> · {inc.model}</span> : null}
+                    <p className="text-[11.5px] text-[var(--DMOOP-text-secondary)] mb-0.5 truncate">
+                      {inc.user_email}{inc.model ? <span className="text-[var(--DMOOP-text-tertiary)]"> · {inc.model}</span> : null}
                     </p>
                   )}
                   {inc.excerpt && (
-                    <p className="text-[12px] text-[var(--reverb-text-primary)] line-clamp-2 leading-relaxed bg-[#faf6ef] rounded px-2 py-1 font-mono mt-1">
+                    <p className="text-[12px] text-[var(--DMOOP-text-primary)] line-clamp-2 leading-relaxed bg-[#faf6ef] rounded px-2 py-1 font-mono mt-1">
                       {inc.excerpt}
                     </p>
                   )}
@@ -1187,7 +1187,7 @@ function SafetyPanel({
 }
 
 // ─────────────────────────────────────────────────────────────────
-// Users tab — full visibility into who is using Reverb, what they're
+// Users tab — full visibility into who is using DMOOP, what they're
 // doing, how often, and with what outcomes. Registered users at the
 // top sorted by recency; anonymous aggregate at the bottom.
 // ─────────────────────────────────────────────────────────────────
@@ -1214,28 +1214,28 @@ function UsersPanel({
   return (
     <>
       <div className="rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-        style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
+        style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-            style={{ background: "var(--reverb-gradient-accent)", boxShadow: "var(--reverb-shadow-accent)" }}>
+            style={{ background: "var(--DMOOP-gradient-accent)", boxShadow: "var(--DMOOP-shadow-accent)" }}>
             <Users size={17} className="text-white" />
           </div>
           <div>
-            <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)]">Every user, every signal</p>
-            <p className="text-[11.5px] text-[var(--reverb-text-secondary)] mt-0.5">
+            <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)]">Every user, every signal</p>
+            <p className="text-[11.5px] text-[var(--DMOOP-text-secondary)] mt-0.5">
               {summary?.total_registered ?? 0} registered users · {summary?.total_anonymous_prompts ?? 0} anonymous prompts · {summary?.total_prompts_all ?? 0} total interactions. Click any row to drill in.
             </p>
           </div>
         </div>
         <button onClick={onRefresh}
-          className="h-9 px-3 rounded-lg text-[12.5px] font-semibold text-[var(--reverb-text-secondary)] hover:bg-white hover:shadow-[var(--reverb-shadow-sm)] hover:text-[var(--reverb-text-primary)] flex items-center gap-2 shrink-0">
+          className="h-9 px-3 rounded-lg text-[12.5px] font-semibold text-[var(--DMOOP-text-secondary)] hover:bg-white hover:shadow-[var(--DMOOP-shadow-sm)] hover:text-[var(--DMOOP-text-primary)] flex items-center gap-2 shrink-0">
           <RefreshCw size={13} /> Refresh
         </button>
       </div>
 
       <div className="rounded-2xl overflow-hidden"
-        style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
-        <div className="hidden sm:grid grid-cols-[2fr_1.4fr_1fr_1fr_1.2fr_0.8fr_24px] gap-3 px-4 sm:px-5 py-2.5 border-b border-[var(--reverb-border-soft)] bg-[#faf6ef] text-[10.5px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)]">
+        style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
+        <div className="hidden sm:grid grid-cols-[2fr_1.4fr_1fr_1fr_1.2fr_0.8fr_24px] gap-3 px-4 sm:px-5 py-2.5 border-b border-[var(--DMOOP-border-soft)] bg-[#faf6ef] text-[10.5px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)]">
           <div>User</div>
           <div>Last active · signed up</div>
           <div className="text-right">Prompts (7d / all)</div>
@@ -1246,7 +1246,7 @@ function UsersPanel({
         </div>
 
         {users.length === 0 && (
-          <p className="text-center text-[12.5px] text-[var(--reverb-text-tertiary)] py-10">No users yet.</p>
+          <p className="text-center text-[12.5px] text-[var(--DMOOP-text-tertiary)] py-10">No users yet.</p>
         )}
 
         {users.map((u) => {
@@ -1254,17 +1254,17 @@ function UsersPanel({
           const primaryModel = u.models_used[0] ?? "—";
           return (
             <button key={u.id ?? "anon"} onClick={() => onOpen(u.id)}
-              className="w-full text-left flex flex-col sm:grid sm:grid-cols-[2fr_1.4fr_1fr_1fr_1.2fr_0.8fr_24px] gap-2.5 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--reverb-border-soft)] last:border-0 hover:bg-[#faf6ef] transition-colors sm:items-center">
+              className="w-full text-left flex flex-col sm:grid sm:grid-cols-[2fr_1.4fr_1fr_1fr_1.2fr_0.8fr_24px] gap-2.5 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--DMOOP-border-soft)] last:border-0 hover:bg-[#faf6ef] transition-colors sm:items-center">
               {/* Row 1 on mobile (col 1 on desktop): avatar + email + chevron */}
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center shrink-0",
                   u.is_anonymous ? "bg-slate-100" : "bg-[#fbf3ee]")}>
                   {u.is_anonymous
                     ? <EyeOff size={13} className="text-slate-500" />
-                    : <UserIcon size={13} className="text-[var(--reverb-accent)]" />}
+                    : <UserIcon size={13} className="text-[var(--DMOOP-accent)]" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[13px] font-semibold text-[var(--reverb-text-primary)] truncate flex items-center gap-1.5">
+                  <p className="text-[13px] font-semibold text-[var(--DMOOP-text-primary)] truncate flex items-center gap-1.5">
                     <span className="truncate">{u.is_anonymous ? "Anonymous sessions" : (u.email ?? "—")}</span>
                     {u.linkedin_profile_url && (
                       <a
@@ -1279,7 +1279,7 @@ function UsersPanel({
                       </a>
                     )}
                   </p>
-                  <p className="text-[10.5px] text-[var(--reverb-text-tertiary)] truncate">
+                  <p className="text-[10.5px] text-[var(--DMOOP-text-tertiary)] truncate">
                     {u.is_anonymous
                       ? "Unauthenticated users"
                       : (
@@ -1295,14 +1295,14 @@ function UsersPanel({
                       )}
                   </p>
                 </div>
-                <ChevronRight size={14} className="text-[var(--reverb-text-tertiary)] shrink-0 sm:hidden" />
+                <ChevronRight size={14} className="text-[var(--DMOOP-text-tertiary)] shrink-0 sm:hidden" />
               </div>
 
               {/* Row 2 on mobile: condensed key metrics in one flex row */}
               <div className="sm:hidden flex items-center gap-3 flex-wrap pl-10 text-[11px]">
-                <span className="font-mono font-semibold text-[var(--reverb-text-primary)]">
-                  {u.prompts_7d}<span className="text-[var(--reverb-text-tertiary)]">/{u.total_prompts}</span>
-                  <span className="text-[var(--reverb-text-tertiary)] font-sans font-normal"> prompts</span>
+                <span className="font-mono font-semibold text-[var(--DMOOP-text-primary)]">
+                  {u.prompts_7d}<span className="text-[var(--DMOOP-text-tertiary)]">/{u.total_prompts}</span>
+                  <span className="text-[var(--DMOOP-text-tertiary)] font-sans font-normal"> prompts</span>
                 </span>
                 {u.prompts_24h > 0 && (
                   <span className="text-emerald-700 font-semibold">+{u.prompts_24h} today</span>
@@ -1315,7 +1315,7 @@ function UsersPanel({
                   </span>
                 )}
                 {u.brand_docs > 0 && (
-                  <span className="inline-flex items-center gap-0.5 text-[var(--reverb-text-secondary)]">
+                  <span className="inline-flex items-center gap-0.5 text-[var(--DMOOP-text-secondary)]">
                     <FileText size={10} /> {u.brand_docs}
                   </span>
                 )}
@@ -1325,23 +1325,23 @@ function UsersPanel({
                   </span>
                 )}
                 {intentLabel !== "—" && (
-                  <span className="text-[var(--reverb-text-tertiary)] truncate max-w-[140px]">{intentLabel}</span>
+                  <span className="text-[var(--DMOOP-text-tertiary)] truncate max-w-[140px]">{intentLabel}</span>
                 )}
               </div>
 
               {/* Desktop-only cells from col 2 onward */}
               <div className="hidden sm:block text-[11.5px]">
-                <p className="text-[var(--reverb-text-primary)] font-medium">{fmtTimeAgo(u.last_active)}</p>
+                <p className="text-[var(--DMOOP-text-primary)] font-medium">{fmtTimeAgo(u.last_active)}</p>
                 {u.signed_up && (
-                  <p className="text-[10.5px] text-[var(--reverb-text-tertiary)]">
+                  <p className="text-[10.5px] text-[var(--DMOOP-text-tertiary)]">
                     joined {new Date(u.signed_up).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
                   </p>
                 )}
               </div>
 
               <div className="hidden sm:block text-right">
-                <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)] font-mono">
-                  {u.prompts_7d}<span className="text-[var(--reverb-text-tertiary)] text-[11px]"> / {u.total_prompts}</span>
+                <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)] font-mono">
+                  {u.prompts_7d}<span className="text-[var(--DMOOP-text-tertiary)] text-[11px]"> / {u.total_prompts}</span>
                 </p>
                 {u.prompts_24h > 0 && (
                   <p className="text-[10px] text-emerald-700 font-semibold">+{u.prompts_24h} today</p>
@@ -1351,7 +1351,7 @@ function UsersPanel({
               <div className="hidden sm:block text-right">
                 {u.feedback_given > 0 ? (
                   <>
-                    <p className="text-[12px] font-semibold text-[var(--reverb-text-primary)]">{u.feedback_given} rated</p>
+                    <p className="text-[12px] font-semibold text-[var(--DMOOP-text-primary)]">{u.feedback_given} rated</p>
                     <p className={cn("text-[10.5px] font-semibold",
                       u.positive_rate >= 0.7 ? "text-emerald-700" : u.positive_rate >= 0.4 ? "text-amber-700" : "text-rose-700"
                     )}>
@@ -1359,19 +1359,19 @@ function UsersPanel({
                     </p>
                   </>
                 ) : (
-                  <p className="text-[11px] text-[var(--reverb-text-tertiary)]">—</p>
+                  <p className="text-[11px] text-[var(--DMOOP-text-tertiary)]">—</p>
                 )}
               </div>
 
               <div className="hidden sm:block min-w-0">
-                <p className="text-[11px] font-medium text-[var(--reverb-text-primary)] truncate">{intentLabel}</p>
-                <p className="text-[10.5px] text-[var(--reverb-text-tertiary)] truncate font-mono">{primaryModel}</p>
+                <p className="text-[11px] font-medium text-[var(--DMOOP-text-primary)] truncate">{intentLabel}</p>
+                <p className="text-[10.5px] text-[var(--DMOOP-text-tertiary)] truncate font-mono">{primaryModel}</p>
               </div>
 
               <div className="hidden sm:block text-right">
                 <p className="text-[11px]">
                   {u.brand_docs > 0 && (
-                    <span className="inline-flex items-center gap-0.5 text-[var(--reverb-text-secondary)]">
+                    <span className="inline-flex items-center gap-0.5 text-[var(--DMOOP-text-secondary)]">
                       <FileText size={10} /> {u.brand_docs}
                     </span>
                   )}
@@ -1383,7 +1383,7 @@ function UsersPanel({
                 )}
               </div>
 
-              <ChevronRight size={14} className="text-[var(--reverb-text-tertiary)] hidden sm:block" />
+              <ChevronRight size={14} className="text-[var(--DMOOP-text-tertiary)] hidden sm:block" />
             </button>
           );
         })}
@@ -1402,11 +1402,11 @@ function UserDetailDrawer({
 }) {
   if (loading && !detail) {
     return (
-      <div className="fixed inset-0 z-30 flex items-center justify-center px-0 sm:px-4 reverb-fade-in" onClick={onClose}>
+      <div className="fixed inset-0 z-30 flex items-center justify-center px-0 sm:px-4 DMOOP-fade-in" onClick={onClose}>
         <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
         <div className="relative px-5 py-4 rounded-xl bg-white shadow-lg flex items-center gap-2.5">
-          <RefreshCw size={14} className="animate-spin text-[var(--reverb-accent)]" />
-          <span className="text-[13px] text-[var(--reverb-text-primary)]">Loading user activity…</span>
+          <RefreshCw size={14} className="animate-spin text-[var(--DMOOP-accent)]" />
+          <span className="text-[13px] text-[var(--DMOOP-text-primary)]">Loading user activity…</span>
         </div>
       </div>
     );
@@ -1421,33 +1421,33 @@ function UserDetailDrawer({
   const modelsList = Object.entries(s.models).sort(([, a], [, b]) => b - a);
 
   return (
-    <div className="fixed inset-0 z-30 flex items-end sm:items-center justify-center px-0 sm:px-4 reverb-fade-in" onClick={onClose}>
+    <div className="fixed inset-0 z-30 flex items-end sm:items-center justify-center px-0 sm:px-4 DMOOP-fade-in" onClick={onClose}>
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
-      <div className="relative max-w-4xl w-full max-h-[90vh] sm:max-h-[88vh] rounded-t-2xl sm:rounded-2xl overflow-hidden reverb-scale-in flex flex-col"
-        style={{ background: "var(--reverb-gradient-card)", boxShadow: "var(--reverb-shadow-xl)", border: "1px solid var(--reverb-border-soft)" }}
+      <div className="relative max-w-4xl w-full max-h-[90vh] sm:max-h-[88vh] rounded-t-2xl sm:rounded-2xl overflow-hidden DMOOP-scale-in flex flex-col"
+        style={{ background: "var(--DMOOP-gradient-card)", boxShadow: "var(--DMOOP-shadow-xl)", border: "1px solid var(--DMOOP-border-soft)" }}
         onClick={(e) => e.stopPropagation()}>
-        <div className="px-4 sm:px-5 py-3.5 border-b border-[var(--reverb-border-soft)] flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-[var(--DMOOP-border-soft)] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center shrink-0",
               isAnonymous ? "bg-slate-100" : "bg-[#fbf3ee]")}>
               {isAnonymous
                 ? <EyeOff size={16} className="text-slate-500" />
-                : <Mail size={16} className="text-[var(--reverb-accent)]" />}
+                : <Mail size={16} className="text-[var(--DMOOP-accent)]" />}
             </div>
             <div className="min-w-0">
-              <p className="text-[14px] font-semibold text-[var(--reverb-text-primary)] truncate">{email}</p>
-              <p className="text-[11px] text-[var(--reverb-text-tertiary)]">
+              <p className="text-[14px] font-semibold text-[var(--DMOOP-text-primary)] truncate">{email}</p>
+              <p className="text-[11px] text-[var(--DMOOP-text-tertiary)]">
                 {created
                   ? `joined ${new Date(created).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" })}`
                   : "Aggregate of all unauthenticated traffic"}
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="text-[var(--reverb-text-secondary)] hover:text-[var(--reverb-text-primary)] text-sm font-medium shrink-0">Close</button>
+          <button onClick={onClose} className="text-[var(--DMOOP-text-secondary)] hover:text-[var(--DMOOP-text-primary)] text-sm font-medium shrink-0">Close</button>
         </div>
 
         {detail.identity?.linkedin && (
-          <div className="px-4 sm:px-5 py-3 border-b border-[var(--reverb-border-soft)] flex flex-col sm:flex-row sm:items-center gap-3 shrink-0 bg-[#f5f9fc]">
+          <div className="px-4 sm:px-5 py-3 border-b border-[var(--DMOOP-border-soft)] flex flex-col sm:flex-row sm:items-center gap-3 shrink-0 bg-[#f5f9fc]">
             {detail.identity.linkedin.picture && (
               // LinkedIn-CDN URL; rendered via plain img so we don't have
               // to add media.licdn.com to next.config remotePatterns.
@@ -1465,10 +1465,10 @@ function UserDetailDrawer({
                   Signed up via LinkedIn
                 </p>
               </div>
-              <p className="text-[13px] text-[var(--reverb-text-primary)] mt-0.5 font-medium truncate">
+              <p className="text-[13px] text-[var(--DMOOP-text-primary)] mt-0.5 font-medium truncate">
                 {detail.identity.linkedin.name ?? "—"}
               </p>
-              <p className="text-[10.5px] text-[var(--reverb-text-tertiary)] font-mono truncate">
+              <p className="text-[10.5px] text-[var(--DMOOP-text-tertiary)] font-mono truncate">
                 LinkedIn ID: {detail.identity.linkedin.sub ?? "—"}
               </p>
             </div>
@@ -1494,7 +1494,7 @@ function UserDetailDrawer({
           </div>
         )}
 
-        <div className="px-4 sm:px-5 py-3 border-b border-[var(--reverb-border-soft)] grid grid-cols-2 sm:grid-cols-5 gap-3 shrink-0">
+        <div className="px-4 sm:px-5 py-3 border-b border-[var(--DMOOP-border-soft)] grid grid-cols-2 sm:grid-cols-5 gap-3 shrink-0">
           <DrawerStat label="Prompts" value={s.total_prompts} />
           <DrawerStat label="Sessions" value={s.sessions || "—"} />
           <DrawerStat label="Web search" value={s.web_search_count} />
@@ -1503,13 +1503,13 @@ function UserDetailDrawer({
         </div>
 
         {(topIntents.length > 0 || modelsList.length > 0) && (
-          <div className="px-4 sm:px-5 py-3 border-b border-[var(--reverb-border-soft)] grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
+          <div className="px-4 sm:px-5 py-3 border-b border-[var(--DMOOP-border-soft)] grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
             {topIntents.length > 0 && (
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-1.5">Top intents</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-1.5">Top intents</p>
                 <div className="flex flex-wrap gap-1.5">
                   {topIntents.map(([k, v]) => (
-                    <span key={k} className="text-[11px] px-2 py-0.5 rounded-md bg-[#fbf3ee] text-[var(--reverb-accent-rich)] font-medium">
+                    <span key={k} className="text-[11px] px-2 py-0.5 rounded-md bg-[#fbf3ee] text-[var(--DMOOP-accent-rich)] font-medium">
                       {k.replace(/_/g, " ")} · {v}
                     </span>
                   ))}
@@ -1518,10 +1518,10 @@ function UserDetailDrawer({
             )}
             {modelsList.length > 0 && (
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-1.5">Models used</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-1.5">Models used</p>
                 <div className="flex flex-wrap gap-1.5">
                   {modelsList.map(([k, v]) => (
-                    <span key={k} className="text-[11px] px-2 py-0.5 rounded-md bg-[#f5f1ea] text-[var(--reverb-text-secondary)] font-mono">
+                    <span key={k} className="text-[11px] px-2 py-0.5 rounded-md bg-[#f5f1ea] text-[var(--DMOOP-text-secondary)] font-mono">
                       {k} · {v}
                     </span>
                   ))}
@@ -1531,19 +1531,19 @@ function UserDetailDrawer({
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto reverb-scroll">
+        <div className="flex-1 overflow-y-auto DMOOP-scroll">
           {detail.brand_docs.length > 0 && (
-            <div className="px-4 sm:px-5 py-3 border-b border-[var(--reverb-border-soft)]">
-              <p className="text-[10.5px] font-bold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-2">
+            <div className="px-4 sm:px-5 py-3 border-b border-[var(--DMOOP-border-soft)]">
+              <p className="text-[10.5px] font-bold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-2">
                 Brand Library · {detail.brand_docs.length} document{detail.brand_docs.length === 1 ? "" : "s"}
               </p>
               <div className="space-y-1.5">
                 {detail.brand_docs.map((d) => (
-                  <div key={d.id} className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-white border border-[var(--reverb-border-soft)]">
-                    <FileText size={12} className="text-[var(--reverb-text-secondary)] shrink-0" />
+                  <div key={d.id} className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-white border border-[var(--DMOOP-border-soft)]">
+                    <FileText size={12} className="text-[var(--DMOOP-text-secondary)] shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-[12px] font-medium text-[var(--reverb-text-primary)] truncate">{d.filename}</p>
-                      <p className="text-[10px] text-[var(--reverb-text-tertiary)]">
+                      <p className="text-[12px] font-medium text-[var(--DMOOP-text-primary)] truncate">{d.filename}</p>
+                      <p className="text-[10px] text-[var(--DMOOP-text-tertiary)]">
                         {d.doc_type.replace(/_/g, " ")} · {(d.total_chars / 1000).toFixed(1)}K chars · {new Date(d.uploaded_at).toLocaleDateString()}
                       </p>
                     </div>
@@ -1554,7 +1554,7 @@ function UserDetailDrawer({
           )}
 
           {detail.safety_incidents.length > 0 && (
-            <div className="px-4 sm:px-5 py-3 border-b border-[var(--reverb-border-soft)] bg-rose-50/30">
+            <div className="px-4 sm:px-5 py-3 border-b border-[var(--DMOOP-border-soft)] bg-rose-50/30">
               <p className="text-[10.5px] font-bold uppercase tracking-wider text-rose-700 mb-2">
                 Safety flags · {detail.safety_incidents.length}
               </p>
@@ -1563,13 +1563,13 @@ function UserDetailDrawer({
                   <div key={s.id} className="flex items-start gap-2.5 px-3 py-2 rounded-lg bg-white border border-rose-100">
                     <Shield size={12} className="text-rose-600 mt-0.5 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-[11.5px] font-semibold text-[var(--reverb-text-primary)]">
+                      <p className="text-[11.5px] font-semibold text-[var(--DMOOP-text-primary)]">
                         {s.kind.replace(/_/g, " ")} · {s.severity}
                       </p>
                       {s.excerpt && (
-                        <p className="text-[11px] text-[var(--reverb-text-secondary)] mt-0.5 line-clamp-2 font-mono">{s.excerpt}</p>
+                        <p className="text-[11px] text-[var(--DMOOP-text-secondary)] mt-0.5 line-clamp-2 font-mono">{s.excerpt}</p>
                       )}
-                      <p className="text-[10px] text-[var(--reverb-text-tertiary)] mt-0.5">
+                      <p className="text-[10px] text-[var(--DMOOP-text-tertiary)] mt-0.5">
                         {new Date(s.occurred_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                       </p>
                     </div>
@@ -1580,33 +1580,33 @@ function UserDetailDrawer({
           )}
 
           <div className="px-4 sm:px-5 py-3">
-            <p className="text-[10.5px] font-bold uppercase tracking-wider text-[var(--reverb-text-tertiary)] mb-2">
+            <p className="text-[10.5px] font-bold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)] mb-2">
               Recent prompts · {detail.interactions.length}
             </p>
             {detail.interactions.length === 0 && (
-              <p className="text-center text-[12px] text-[var(--reverb-text-tertiary)] py-6">No prompts yet.</p>
+              <p className="text-center text-[12px] text-[var(--DMOOP-text-tertiary)] py-6">No prompts yet.</p>
             )}
             <div className="space-y-2">
               {detail.interactions.map((i) => (
                 <button key={i.id} onClick={() => onOpenPrompt(i)}
-                  className="w-full text-left px-3 py-2 rounded-lg bg-white border border-[var(--reverb-border-soft)] hover:bg-[#faf6ef] hover:shadow-[var(--reverb-shadow-xs)] transition-all">
+                  className="w-full text-left px-3 py-2 rounded-lg bg-white border border-[var(--DMOOP-border-soft)] hover:bg-[#faf6ef] hover:shadow-[var(--DMOOP-shadow-xs)] transition-all">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
                     {i.intent && (
-                      <span className="text-[9.5px] px-1.5 py-0.5 rounded-md bg-[#f5f1ea] text-[var(--reverb-text-secondary)] font-semibold uppercase tracking-wide">
+                      <span className="text-[9.5px] px-1.5 py-0.5 rounded-md bg-[#f5f1ea] text-[var(--DMOOP-text-secondary)] font-semibold uppercase tracking-wide">
                         {i.intent.replace(/_/g, " ")}
                       </span>
                     )}
-                    <span className="text-[9.5px] px-1.5 py-0.5 rounded-md bg-[#fbf3ee] text-[var(--reverb-accent-rich)] font-mono font-semibold">
+                    <span className="text-[9.5px] px-1.5 py-0.5 rounded-md bg-[#fbf3ee] text-[var(--DMOOP-accent-rich)] font-mono font-semibold">
                       {i.model}
                     </span>
                     {i.web_search_used && <Globe size={10} className="text-blue-500" />}
                     {i.user_rating === 1 && <ThumbsUp size={10} className="text-emerald-600" />}
                     {i.user_rating === -1 && <ThumbsDown size={10} className="text-rose-600" />}
-                    <span className="text-[10px] text-[var(--reverb-text-tertiary)] ml-auto">
+                    <span className="text-[10px] text-[var(--DMOOP-text-tertiary)] ml-auto">
                       {new Date(i.created_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                     </span>
                   </div>
-                  <p className="text-[12.5px] text-[var(--reverb-text-primary)] line-clamp-2 leading-snug">{i.user_query}</p>
+                  <p className="text-[12.5px] text-[var(--DMOOP-text-primary)] line-clamp-2 leading-snug">{i.user_query}</p>
                 </button>
               ))}
             </div>
@@ -1618,10 +1618,10 @@ function UserDetailDrawer({
 }
 
 function DrawerStat({ label, value, accent }: { label: string; value: number | string; accent?: "rose" | "neutral" }) {
-  const color = accent === "rose" ? "text-rose-700" : "text-[var(--reverb-text-primary)]";
+  const color = accent === "rose" ? "text-rose-700" : "text-[var(--DMOOP-text-primary)]";
   return (
     <div>
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)]">{label}</p>
+      <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)]">{label}</p>
       <p className={cn("text-[20px] font-semibold tracking-tight mt-0.5", color)}>{value}</p>
     </div>
   );
@@ -1664,21 +1664,21 @@ function ApiKeysPanel({
   return (
     <>
       <div className="rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-        style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
+        style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-            style={{ background: "var(--reverb-gradient-accent)", boxShadow: "var(--reverb-shadow-accent)" }}>
+            style={{ background: "var(--DMOOP-gradient-accent)", boxShadow: "var(--DMOOP-shadow-accent)" }}>
             <KeyRound size={17} className="text-white" />
           </div>
           <div>
-            <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)]">Public API keys</p>
-            <p className="text-[11.5px] text-[var(--reverb-text-secondary)] mt-0.5">
+            <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)]">Public API keys</p>
+            <p className="text-[11.5px] text-[var(--DMOOP-text-secondary)] mt-0.5">
               Every third-party integration key issued from <code className="text-[11px] px-1 py-0.5 rounded bg-[#f5f1ea]">/settings/api-keys</code>. Revoke any key immediately if something looks off.
             </p>
           </div>
         </div>
         <button onClick={onRefresh}
-          className="h-9 px-3 rounded-lg text-[12.5px] font-semibold text-[var(--reverb-text-secondary)] hover:bg-white hover:shadow-[var(--reverb-shadow-sm)] hover:text-[var(--reverb-text-primary)] flex items-center gap-2 shrink-0">
+          className="h-9 px-3 rounded-lg text-[12.5px] font-semibold text-[var(--DMOOP-text-secondary)] hover:bg-white hover:shadow-[var(--DMOOP-shadow-sm)] hover:text-[var(--DMOOP-text-primary)] flex items-center gap-2 shrink-0">
           <RefreshCw size={13} /> Refresh
         </button>
       </div>
@@ -1693,19 +1693,19 @@ function ApiKeysPanel({
       )}
 
       <div className="rounded-2xl overflow-hidden"
-        style={{ background: "var(--reverb-gradient-card)", border: "1px solid var(--reverb-border-soft)", boxShadow: "var(--reverb-shadow-md)" }}>
-        <div className="px-4 sm:px-5 py-3 border-b border-[var(--reverb-border-soft)] flex items-center justify-between gap-3">
-          <p className="text-[13.5px] font-semibold text-[var(--reverb-text-primary)]">
+        style={{ background: "var(--DMOOP-gradient-card)", border: "1px solid var(--DMOOP-border-soft)", boxShadow: "var(--DMOOP-shadow-md)" }}>
+        <div className="px-4 sm:px-5 py-3 border-b border-[var(--DMOOP-border-soft)] flex items-center justify-between gap-3">
+          <p className="text-[13.5px] font-semibold text-[var(--DMOOP-text-primary)]">
             {visible.length} {showRevoked ? "total" : "active"} key{visible.length === 1 ? "" : "s"}
           </p>
-          <label className="flex items-center gap-2 text-[11.5px] font-medium text-[var(--reverb-text-secondary)] cursor-pointer">
+          <label className="flex items-center gap-2 text-[11.5px] font-medium text-[var(--DMOOP-text-secondary)] cursor-pointer">
             <input type="checkbox" checked={showRevoked} onChange={(e) => setShowRevoked(e.target.checked)}
-              className="h-3.5 w-3.5 accent-[var(--reverb-accent)] cursor-pointer" />
+              className="h-3.5 w-3.5 accent-[var(--DMOOP-accent)] cursor-pointer" />
             Include revoked
           </label>
         </div>
 
-        <div className="hidden sm:grid grid-cols-[2fr_1.6fr_1.2fr_1fr_1fr_32px] gap-3 px-4 sm:px-5 py-2.5 border-b border-[var(--reverb-border-soft)] bg-[#faf6ef] text-[10.5px] font-semibold uppercase tracking-wider text-[var(--reverb-text-tertiary)]">
+        <div className="hidden sm:grid grid-cols-[2fr_1.6fr_1.2fr_1fr_1fr_32px] gap-3 px-4 sm:px-5 py-2.5 border-b border-[var(--DMOOP-border-soft)] bg-[#faf6ef] text-[10.5px] font-semibold uppercase tracking-wider text-[var(--DMOOP-text-tertiary)]">
           <div>Owner · Name</div>
           <div>Key prefix</div>
           <div>Last used</div>
@@ -1715,7 +1715,7 @@ function ApiKeysPanel({
         </div>
 
         {visible.length === 0 && (
-          <p className="text-center text-[12.5px] text-[var(--reverb-text-tertiary)] py-10">
+          <p className="text-center text-[12.5px] text-[var(--DMOOP-text-tertiary)] py-10">
             No keys {showRevoked ? "issued yet" : "active right now"}.
           </p>
         )}
@@ -1725,21 +1725,21 @@ function ApiKeysPanel({
           return (
             <div key={k.id}
               className={cn(
-                "flex flex-col sm:grid sm:grid-cols-[2fr_1.6fr_1.2fr_1fr_1fr_32px] gap-2 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--reverb-border-soft)] last:border-0 sm:items-center",
+                "flex flex-col sm:grid sm:grid-cols-[2fr_1.6fr_1.2fr_1fr_1fr_32px] gap-2 sm:gap-3 px-4 sm:px-5 py-3 sm:py-3.5 border-b border-[var(--DMOOP-border-soft)] last:border-0 sm:items-center",
                 isRevoked ? "opacity-60" : ""
               )}>
               <div className="min-w-0">
-                <p className="text-[13px] font-semibold text-[var(--reverb-text-primary)] truncate">{k.name}</p>
-                <p className="text-[10.5px] text-[var(--reverb-text-tertiary)] truncate">{k.user_email ?? k.user_id.slice(0, 8) + "…"}</p>
+                <p className="text-[13px] font-semibold text-[var(--DMOOP-text-primary)] truncate">{k.name}</p>
+                <p className="text-[10.5px] text-[var(--DMOOP-text-tertiary)] truncate">{k.user_email ?? k.user_id.slice(0, 8) + "…"}</p>
               </div>
-              <p className="text-[11.5px] font-mono text-[var(--reverb-text-secondary)] truncate">{k.key_prefix}…</p>
+              <p className="text-[11.5px] font-mono text-[var(--DMOOP-text-secondary)] truncate">{k.key_prefix}…</p>
               <div className="text-[11.5px]">
-                <p className="text-[var(--reverb-text-primary)] font-medium">{fmtRel(k.last_used_at)}</p>
+                <p className="text-[var(--DMOOP-text-primary)] font-medium">{fmtRel(k.last_used_at)}</p>
                 {k.last_used_at && (
-                  <p className="text-[10px] text-[var(--reverb-text-tertiary)]">{fmtAbs(k.last_used_at)}</p>
+                  <p className="text-[10px] text-[var(--DMOOP-text-tertiary)]">{fmtAbs(k.last_used_at)}</p>
                 )}
               </div>
-              <p className="text-[11.5px] text-[var(--reverb-text-secondary)]">{fmtAbs(k.created_at)}</p>
+              <p className="text-[11.5px] text-[var(--DMOOP-text-secondary)]">{fmtAbs(k.created_at)}</p>
               <div>
                 {isRevoked ? (
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded-md">
@@ -1755,7 +1755,7 @@ function ApiKeysPanel({
                 onClick={() => onRevoke(k.id)}
                 disabled={isRevoked}
                 title={isRevoked ? "Already revoked" : "Revoke this key"}
-                className="p-1.5 rounded-md text-rose-500 hover:bg-rose-50 disabled:text-[var(--reverb-text-tertiary)] disabled:hover:bg-transparent disabled:cursor-not-allowed sm:justify-self-end"
+                className="p-1.5 rounded-md text-rose-500 hover:bg-rose-50 disabled:text-[var(--DMOOP-text-tertiary)] disabled:hover:bg-transparent disabled:cursor-not-allowed sm:justify-self-end"
               >
                 <Trash2 size={13} />
               </button>

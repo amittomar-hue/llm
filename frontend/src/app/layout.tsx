@@ -10,17 +10,17 @@ const poppins = Poppins({
 });
 
 const SITE_URL = "https://llm-azure-tau.vercel.app";
-const SITE_NAME = "Reverb";
-const SITE_TITLE = "Reverb — Enterprise Marketing Intelligence";
+const SITE_NAME = "DMOOP";
+const SITE_TITLE = "DMOOP — Enterprise Marketing Intelligence";
 const SITE_DESCRIPTION =
-  "Reverb is the enterprise AI for the full marketing surface — SEO, AEO, GEO, ABM, ad copy, GTM strategy, brand voice. Upload brand docs, name your Brand Agent, paste any URL, and get answers grounded in 130+ marketing topics scraped every 6 hours.";
+  "DMOOP is the enterprise AI for the full marketing surface — SEO, AEO, GEO, ABM, ad copy, GTM strategy, brand voice. Upload brand docs, name your Brand Agent, paste any URL, and get answers grounded in 130+ marketing topics scraped every 6 hours.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_TITLE, template: "%s · Reverb" },
+  title: { default: SITE_TITLE, template: "%s · DMOOP" },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  authors: [{ name: "Reverb" }],
+  authors: [{ name: "DMOOP" }],
   generator: "Next.js",
   keywords: [
     "marketing AI", "AI marketing", "brand agent",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       url: "/opengraph-image",
       width: 1200,
       height: 630,
-      alt: "Reverb — Enterprise Marketing Intelligence",
+      alt: "DMOOP — Enterprise Marketing Intelligence",
     }],
   },
   twitter: {
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${poppins.variable} h-full`}>
-      <body className="h-full bg-[var(--reverb-bg-app)] text-[var(--reverb-text-primary)] antialiased font-sans">
+      <body className="h-full bg-[var(--DMOOP-bg-app)] text-[var(--DMOOP-text-primary)] antialiased font-sans">
         {children}
       </body>
     </html>

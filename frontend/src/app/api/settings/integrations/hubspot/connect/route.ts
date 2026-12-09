@@ -60,7 +60,7 @@ export async function GET(req: NextRequest) {
     const url = buildAuthorizeUrl(state, challenge);
     const res = NextResponse.redirect(url);
     // HttpOnly so JS can't read it. SameSite=Lax so it comes back with
-    // the top-level nav from hubspot.com → reverb.com. Secure in prod.
+    // the top-level nav from hubspot.com → DMOOP.com. Secure in prod.
     res.cookies.set(PKCE_COOKIE, verifier, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
