@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 6. Call Groq
-  const groqKey = process.env.GROQ_API_KEY;
+  const groqKey = process.env.GROQ_API_KEY?.replace(/[﻿​]/g, "").trim();
   if (!groqKey) return json({ error: "Model backend not configured" }, 503);
 
   const groq = new OpenAI({

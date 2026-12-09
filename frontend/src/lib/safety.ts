@@ -171,7 +171,7 @@ export async function moderateText(
 ): Promise<ModerationResult> {
   if (!text || text.length < 4) return { safe: true, categories: [] };
 
-  const groqKey = process.env.GROQ_API_KEY;
+  const groqKey = process.env.GROQ_API_KEY?.replace(/[﻿​]/g, "").trim();
   if (!groqKey) return { safe: true, categories: [] };
 
   const groq = new OpenAI({
@@ -274,7 +274,7 @@ export async function detectPromptInjection(
     return { detected: false, confidence: "low", patterns: [], judgeUsed: false };
   }
 
-  const groqKey = process.env.GROQ_API_KEY;
+  const groqKey = process.env.GROQ_API_KEY?.replace(/[﻿​]/g, "").trim();
   if (!groqKey) return { detected: false, confidence: "low", patterns: [], judgeUsed: false };
 
   try {

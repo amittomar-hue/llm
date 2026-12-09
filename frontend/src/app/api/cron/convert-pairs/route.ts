@@ -349,7 +349,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  const groqKey = process.env.GROQ_API_KEY;
+  const groqKey = process.env.GROQ_API_KEY?.replace(/[﻿​]/g, "").trim();
   if (!groqKey) return NextResponse.json({ error: "GROQ_API_KEY missing" }, { status: 503 });
 
   const supa = getSupabase();

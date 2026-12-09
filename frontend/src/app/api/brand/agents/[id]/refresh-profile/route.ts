@@ -27,7 +27,7 @@ export async function POST(
   const service = getSupabase();
   if (!service) return NextResponse.json({ error: "Supabase missing" }, { status: 503 });
 
-  const groqKey = process.env.GROQ_API_KEY;
+  const groqKey = process.env.GROQ_API_KEY?.replace(/[﻿​]/g, "").trim();
   if (!groqKey) return NextResponse.json({ error: "GROQ_API_KEY missing" }, { status: 503 });
 
   const { id } = await params;

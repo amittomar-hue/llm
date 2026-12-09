@@ -477,7 +477,7 @@ export async function POST(req: NextRequest) {
       ? (body.requested_format as ExportFormat)
       : undefined;
 
-  const groqKey = process.env.GROQ_API_KEY;
+  const groqKey = process.env.GROQ_API_KEY?.replace(/[﻿​]/g, "").trim();
   if (!groqKey) {
     return new Response(
       JSON.stringify({ error: "GROQ_API_KEY is not configured." }),
