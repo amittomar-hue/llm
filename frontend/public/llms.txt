@@ -1,0 +1,57 @@
+# DMOOP — Enterprise Marketing Intelligence
+
+> DMOOP is an enterprise AI platform for the full marketing surface — SEO, Generative Engine Optimization (GEO), AI Engine Optimization (AEO), Account-Based Marketing (ABM), ad copy, and GTM strategy. Every response is grounded in your brand voice and real-time market intelligence.
+
+## What DMOOP Does
+
+DMOOP helps marketing teams generate brand-aligned content, track competitive intelligence, and optimize across every digital marketing channel using AI.
+
+### Core Capabilities
+
+- **Brand Voice Intelligence**: Upload brand documents (style guides, messaging frameworks, campaign briefs) and DMOOP extracts your unique voice profile — tone, vocabulary, messaging pillars. Every response aligns with your brand identity automatically.
+
+- **Competitive Intelligence**: DMOOP scrapes and analyzes 130+ marketing topics every 6 hours, covering SEO algorithm updates, competitor activity, industry news, ad platform changes, and emerging marketing trends.
+
+- **Multi-Model AI Engine**: Five specialized AI model tiers — Apex and Core for comprehensive analysis, Pulse for fast drafts, Tuned for brand-specific responses, and Strategic for deep competitive analysis and GTM planning.
+
+- **CRM Integration**: Connects with HubSpot and Zoho CRM to inject deal context, buyer personas, account data, and pipeline information into marketing responses.
+
+- **Developer API**: RESTful API for programmatic access to generate brand-grounded marketing content for automated workflows, CMS integrations, and custom applications.
+
+### Marketing Channels Covered
+
+- SEO Content Strategy (keyword research, topic clusters, content briefs)
+- Generative Engine Optimization (GEO) — optimizing for AI-powered search engines like Google AI Overviews, Perplexity, and ChatGPT Search
+- AI Engine Optimization (AEO) — ensuring brand visibility in AI-generated answers across all major LLMs
+- Account-Based Marketing (ABM) — CRM-connected playbooks with per-account personalization
+- Ad Copy Generation — Google Ads, Meta, LinkedIn, programmatic with A/B variants and brand voice scoring
+- GTM Strategy — go-to-market plans with competitive positioning, ICP definition, and channel strategy
+
+## How It Works
+
+1. Upload your brand documents (PDFs, style guides, messaging frameworks, campaign briefs)
+2. Create your Brand Agent — name it, choose its model tier, connect your CRM
+3. Get grounded marketing intelligence — every answer uses your brand voice, your data, and the latest market trends
+
+## Target Users
+
+- Enterprise marketing teams
+- Marketing agencies managing multiple brands
+- B2B marketers running ABM programs
+- SEO and content marketing professionals
+- Marketing operations teams building automated workflows
+
+## Key Differentiators
+
+- Brand-grounded: every response reflects your specific brand voice, not generic AI output
+- Real-time intelligence: 130+ marketing topics refreshed every 6 hours
+- Multi-model architecture: specialized AI models for different marketing tasks
+- CRM-connected: HubSpot and Zoho integration for deal-aware marketing
+- Full-surface coverage: one platform for SEO, GEO, AEO, ABM, ad copy, and GTM
+
+## Links
+
+- Website: https://llm-azure-tau.vercel.app
+- API Documentation: https://llm-azure-tau.vercel.app/docs/api
+- Privacy Policy: https://llm-azure-tau.vercel.app/privacy
+- Terms of Service: https://llm-azure-tau.vercel.app/terms
