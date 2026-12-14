@@ -1489,8 +1489,11 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
                     controller.enqueue(encoder.encode(token));
                   }
                 }
-                succeeded = true;
-                break;
+                if (fullResponse.trim().length > 0) {
+                  succeeded = true;
+                  break;
+                }
+                console.warn(`OpenRouter ${orModel} returned empty response, trying next`);
               } catch (err: unknown) {
                 lastError = err instanceof Error ? err : new Error(String(err));
                 console.warn(`OpenRouter ${orModel} failed:`, lastError.message);
