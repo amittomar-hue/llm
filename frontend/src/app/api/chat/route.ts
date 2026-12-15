@@ -50,8 +50,7 @@ const FORMAT_INSTRUCTIONS: Record<ExportFormat, string> = {
   html: "The user wants this as an HTML file. Structure with clear headings and paragraphs.",
 };
 
-export const runtime = "nodejs";
-export const maxDuration = 60;
+export const runtime = "edge";
 
 // Groq fallback model map. As of Dec 2026, Groq has pulled llama-3.3-70b,
 // llama-3.1-8b, and kimi-k2 from this free-tier account. Only Scout-17B
