@@ -15,9 +15,7 @@ import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { getLatestIntel, formatIntelAsContext } from "@/lib/intel";
 import { retrieveBrandChunks, formatBrandContext, retrieveTemplateDocs, formatTemplatesForContext } from "@/lib/brand";
 import { getHubspotContext, formatContactForContext, getHubspotContactList, formatContactListForContext, getHubspotContactJourneys } from "@/lib/crm/hubspot";
-// Dynamic import: zoho.ts → tokens.ts → node:crypto, which is unavailable
-// in Edge Runtime. Lazy-loading keeps it out of the static bundle.
-const zohoMod = () => import("@/lib/crm/zoho");
+import { getZohoContext, getZohoContactList, getZohoContactJourneys } from "@/lib/crm/zoho";
 import { formatVoiceProfileForContext, type VoiceProfile } from "@/lib/voice-profile";
 import { getSupabase } from "@/lib/supabase";
 import {
@@ -52,7 +50,8 @@ const FORMAT_INSTRUCTIONS: Record<ExportFormat, string> = {
   html: "The user wants this as an HTML file. Structure with clear headings and paragraphs.",
 };
 
-export const runtime = "edge";
+export const runtime = "nodejs";
+export const maxDuration = 60;
 
 // Groq fallback model map. As of Dec 2026, Groq has pulled llama-3.3-70b,
 // llama-3.1-8b, and kimi-k2 from this free-tier account. Only Scout-17B
@@ -857,7 +856,7 @@ export async function POST(req: NextRequest) {
             console.error("[chat] hubspot lookup failed for", email, err);
             return null;
           }),
-          zohoMod().then((z) => z.getZohoContext(userId, email)).catch((err) => {
+          getZohoContext(userId, email).catch((err) => {
             console.error("[chat] zoho lookup failed for", email, err);
             return null;
           }),
@@ -934,7 +933,7 @@ export async function POST(req: NextRequest) {
           console.error("[chat] hubspot list fetch failed:", err);
           return null;
         }),
-        zohoMod().then((z) => z.getZohoContactList(userId, 20)).catch((err) => {
+        getZohoContactList(userId, 20).catch((err) => {
           console.error("[chat] zoho list fetch failed:", err);
           return null;
         }),
@@ -974,7 +973,7 @@ export async function POST(req: NextRequest) {
             ? getHubspotContactJourneys(userId, 3).catch(() => null)
             : Promise.resolve(null),
           zohoList
-            ? zohoMod().then((z) => z.getZohoContactJourneys(userId, 3)).catch(() => null)
+            ? getZohoContactJourneys(userId, 3).catch(() => null)
             : Promise.resolve(null),
         ]);
         const allJourneys = [
