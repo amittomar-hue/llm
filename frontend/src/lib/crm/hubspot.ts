@@ -157,8 +157,8 @@ export async function persistNewConnection(
         user_id: userId,
         provider: "hubspot",
         portal_id: tokens.hub_id ? String(tokens.hub_id) : null,
-        access_token: encryptToken(tokens.access_token),
-        refresh_token: encryptToken(tokens.refresh_token),
+        access_token: await encryptToken(tokens.access_token),
+        refresh_token: await encryptToken(tokens.refresh_token),
         expires_at: expiresAt,
         scopes: HUBSPOT_SCOPES,
         connected_at: new Date().toISOString(),
@@ -188,8 +188,8 @@ export async function getFreshConnection(
   let accessToken: string;
   let refreshToken: string;
   try {
-    accessToken = decryptToken(row.access_token as string);
-    refreshToken = decryptToken(row.refresh_token as string);
+    accessToken = await decryptToken(row.access_token as string);
+    refreshToken = await decryptToken(row.refresh_token as string);
   } catch (e) {
     // Ciphertext tampered or key rotated — force user to reconnect.
     console.error("[hubspot] token decrypt failed:", e);
@@ -208,8 +208,8 @@ export async function getFreshConnection(
       await service
         .from("crm_connections")
         .update({
-          access_token: encryptToken(accessToken),
-          refresh_token: encryptToken(refreshToken),
+          access_token: await encryptToken(accessToken),
+          refresh_token: await encryptToken(refreshToken),
           expires_at: newExpiresAt,
           last_refreshed_at: new Date().toISOString(),
         })
