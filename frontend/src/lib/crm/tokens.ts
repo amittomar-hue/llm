@@ -56,7 +56,7 @@ async function getKey(): Promise<CryptoKey> {
   }
   cachedKey = await crypto.subtle.importKey(
     "raw",
-    keyBytes,
+    keyBytes.buffer as ArrayBuffer,
     { name: "AES-GCM" },
     false,
     ["encrypt", "decrypt"]
