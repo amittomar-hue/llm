@@ -43,10 +43,11 @@ export interface ResearchPlan {
   steps: ResearchStep[];
 }
 
-// 8B-instant was pulled by Groq from this account (404s on every call,
-// same as the earlier Llama Guard 4 / Kimi-K2 retirements) — moved to
-// 70B-versatile, which is still live.
-const PLANNER_MODEL = "llama-3.3-70b-versatile";
+// Groq has progressively pulled llama-3.1-8b-instant, kimi-k2, and now
+// llama-3.3-70b-versatile from this account (all 404). Moved to
+// OpenRouter free-tier Nemotron Lightning which is the primary provider
+// for the main chat anyway.
+const PLANNER_MODEL = "nvidia/nemotron-3.5-lightning:free";
 
 const SYSTEM_PROMPT = `You are the inner voice of a senior marketing strategist who thinks out loud before answering. Read the user's question and produce a JSON plan that captures how a thoughtful human would actually approach it — what they'd want to understand, what they'd check, what they'd want to confirm — NOT a checklist of tasks for a bot.
 
@@ -94,15 +95,19 @@ export async function planResearch(
     ],
   };
 
-  if (!apiKey || !userQuery.trim()) return fallback;
+  if (!userQuery.trim()) return fallback;
 
-  const groq = new OpenAI({
-    apiKey,
-    baseURL: "https://api.groq.com/openai/v1",
-  });
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.replace(/[﻿​]/g, "").trim();
+  if (!openRouterKey && !apiKey) return fallback;
+
+  const client = new OpenAI(
+    openRouterKey
+      ? { apiKey: openRouterKey, baseURL: "https://openrouter.ai/api/v1" }
+      : { apiKey: apiKey!, baseURL: "https://api.groq.com/openai/v1" }
+  );
 
   try {
-    const res = await groq.chat.completions.create({
+    const res = await client.chat.completions.create({
       model: PLANNER_MODEL,
       response_format: { type: "json_object" },
       temperature: 0.2,

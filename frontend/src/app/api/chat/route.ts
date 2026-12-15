@@ -53,30 +53,16 @@ const FORMAT_INSTRUCTIONS: Record<ExportFormat, string> = {
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
+// Groq fallback model map. As of Dec 2026, Groq has pulled llama-3.3-70b,
+// llama-3.1-8b, and kimi-k2 from this free-tier account. Only Scout-17B
+// might still be alive. OpenRouter is the primary provider now; Groq is
+// a last-resort fallback that we expect to 404 and skip quickly.
 const GROQ_MODEL_MAP: Record<string, string> = {
-  "DMOOP-apex": "llama-3.3-70b-versatile",
-  "DMOOP-core": "llama-3.3-70b-versatile",
-  "DMOOP-pulse": "llama-3.1-8b-instant",
-  // Tuned: llama-4-scout-17b has the highest free-tier TPM (30K vs 6K on 8B-instant),
-  // which is what we actually need given training-pair + brand context payload.
-  // Fallback chain below tries scout → kimi-k2 (10K TPM) → 8B-instant.
+  "DMOOP-apex": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "DMOOP-core": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "DMOOP-pulse": "meta-llama/llama-4-scout-17b-16e-instruct",
   "DMOOP-tuned": "meta-llama/llama-4-scout-17b-16e-instruct",
-  // Strategic-plan path: Llama-3.3-70B with the long-form system prompt.
-  // We previously routed this to Kimi-K2 (1T-param MoE) which gives better
-  // long-form coherence, but Groq removed/gated it from this account in
-  // early 2026 (returns 404). Llama 70B is the next best free-tier option
-  // and the strategic system prompt is doing most of the depth work anyway
-  // (dropping the conciseness/clarifier rules + skipping short-asset
-  // examples context). The 404 fallback handler in the catch block now
-  // also auto-degrades if any specific model path goes 404 in the future.
-  "DMOOP-strategic": "llama-3.3-70b-versatile",
-  // Strategic + template path: Llama-4-Scout-17B because it has 30K TPM
-  // (vs 12K for Llama-70B) — we need the budget headroom to fit a 30K-char
-  // template doc + brand identity + voice profile + user query in input
-  // without trimming. Scout's long-form coherence is slightly weaker than
-  // 70B but with a template providing the structural scaffold, the model
-  // is mostly filling in brand-specific content rather than designing a
-  // doc structure from scratch — Scout handles that fine.
+  "DMOOP-strategic": "meta-llama/llama-4-scout-17b-16e-instruct",
   "DMOOP-strategic-template": "meta-llama/llama-4-scout-17b-16e-instruct",
 };
 
@@ -90,30 +76,19 @@ const OPENROUTER_MODEL_MAP: Record<string, string> = {
   "DMOOP-strategic-template": "nvidia/nemotron-3-ultra-550b-a55b:free",
 };
 
+// Keep one fallback only. With the 60-second Vercel timeout, trying
+// 3+ models risks timing out if each one streams thinking tokens for
+// 15-20 seconds before returning empty content.
 const OPENROUTER_FALLBACK: string[] = [
-  "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "nvidia/nemotron-3.5-lightning:free",
   "google/gemma-4-26b-a4b-it:free",
 ];
 
-// Per-model fallback chains. Ordered by TPM headroom so we degrade gracefully
-// under rate-limit / over-budget conditions instead of erroring out.
+// Groq fallback chain. All models except Scout-17B have been pulled from
+// this account. Single-model chain: try Scout, if it 404s too, the error
+// handler shows a user-friendly message. No point iterating dead models.
 const FALLBACK_CHAIN: Record<string, string[]> = {
-  "llama-3.3-70b-versatile": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
-  // 8B-instant went the way of Llama Guard 4 / Kimi-K2 (Groq pulled it from
-  // this account, 404s on every call) — give it a live model to fall
-  // through to instead of dead-ending here.
-  "llama-3.1-8b-instant": ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"],
   "meta-llama/llama-4-scout-17b-16e-instruct": [
-    "meta-llama/llama-4-scout-17b-16e-instruct", // 30K TPM
-    "moonshotai/kimi-k2-instruct",               // 10K TPM
-    "llama-3.1-8b-instant",                      // 6K TPM — currently 404ing, kept in case Groq restores it
-    "llama-3.3-70b-versatile",                   // 12K TPM — guaranteed-live last resort
-  ],
-  "moonshotai/kimi-k2-instruct": [
-    "moonshotai/kimi-k2-instruct",   // 10K TPM — best for long-form strategy
-    "llama-3.3-70b-versatile",       // 30K TPM — broader knowledge, slightly less long-form-coherent
-    "llama-3.1-8b-instant",          // 6K TPM — last resort
+    "meta-llama/llama-4-scout-17b-16e-instruct",
   ],
 };
 

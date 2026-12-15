@@ -34,7 +34,7 @@ interface BrandDocLite {
   text: string;
 }
 
-const EXTRACTOR_MODEL = "llama-3.3-70b-versatile";
+const EXTRACTOR_MODEL = "nvidia/nemotron-3.5-lightning:free";
 const MAX_CHARS_PER_DOC = 6000;
 const MAX_TOTAL_CHARS = 30_000;
 
@@ -80,13 +80,15 @@ export async function extractVoiceProfile(
     .map((d, i) => `[Doc ${i + 1}: ${d.filename}]\n${d.text}`)
     .join("\n\n---\n\n");
 
-  const groq = new OpenAI({
-    apiKey,
-    baseURL: "https://api.groq.com/openai/v1",
-  });
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.replace(/[﻿​]/g, "").trim();
+  const client = new OpenAI(
+    openRouterKey
+      ? { apiKey: openRouterKey, baseURL: "https://openrouter.ai/api/v1" }
+      : { apiKey, baseURL: "https://api.groq.com/openai/v1" }
+  );
 
   try {
-    const res = await groq.chat.completions.create({
+    const res = await client.chat.completions.create({
       model: EXTRACTOR_MODEL,
       response_format: { type: "json_object" },
       messages: [

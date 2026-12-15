@@ -274,19 +274,18 @@ export async function detectPromptInjection(
     return { detected: false, confidence: "low", patterns: [], judgeUsed: false };
   }
 
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.replace(/[﻿​]/g, "").trim();
   const groqKey = process.env.GROQ_API_KEY?.replace(/[﻿​]/g, "").trim();
-  if (!groqKey) return { detected: false, confidence: "low", patterns: [], judgeUsed: false };
+  if (!openRouterKey && !groqKey) return { detected: false, confidence: "low", patterns: [], judgeUsed: false };
 
   try {
-    const groq = new OpenAI({
-      apiKey: groqKey,
-      baseURL: "https://api.groq.com/openai/v1",
-    });
-    const response = await groq.chat.completions.create({
-      // 8B-instant was pulled by Groq from this account (404s on every
-      // call, same as the earlier Llama Guard 4 / Kimi-K2 retirements) —
-      // moved to 70B-versatile, which is still live.
-      model: "llama-3.3-70b-versatile",
+    const client = new OpenAI(
+      openRouterKey
+        ? { apiKey: openRouterKey, baseURL: "https://openrouter.ai/api/v1" }
+        : { apiKey: groqKey!, baseURL: "https://api.groq.com/openai/v1" }
+    );
+    const response = await client.chat.completions.create({
+      model: "nvidia/nemotron-3.5-lightning:free",
       messages: [
         {
           role: "system",
