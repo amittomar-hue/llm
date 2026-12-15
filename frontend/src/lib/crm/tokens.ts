@@ -70,9 +70,9 @@ export async function encryptToken(plaintext: string): Promise<string> {
   const iv = crypto.getRandomValues(new Uint8Array(IV_LEN));
   const encoded = new TextEncoder().encode(plaintext);
   const cipherBuf = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv, tagLength: TAG_LEN * 8 },
+    { name: "AES-GCM", iv: iv.buffer as ArrayBuffer, tagLength: TAG_LEN * 8 },
     key,
-    encoded
+    encoded.buffer as ArrayBuffer
   );
   // Web Crypto appends the auth tag to the ciphertext
   const cipherArr = new Uint8Array(cipherBuf);
@@ -96,18 +96,18 @@ export async function decryptToken(packed: string): Promise<string> {
   if (buf.length < IV_LEN + TAG_LEN + 1) {
     throw new Error("ciphertext too short");
   }
-  const iv = buf.subarray(0, IV_LEN);
-  const tag = buf.subarray(IV_LEN, IV_LEN + TAG_LEN);
-  const ct = buf.subarray(IV_LEN + TAG_LEN);
+  const iv = buf.slice(0, IV_LEN);
+  const tag = buf.slice(IV_LEN, IV_LEN + TAG_LEN);
+  const ct = buf.slice(IV_LEN + TAG_LEN);
   // Web Crypto expects [ciphertext][tag] concatenated
   const cipherAndTag = new Uint8Array(ct.length + TAG_LEN);
   cipherAndTag.set(ct, 0);
   cipherAndTag.set(tag, ct.length);
   const key = await getKey();
   const plainBuf = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv, tagLength: TAG_LEN * 8 },
+    { name: "AES-GCM", iv: iv.buffer as ArrayBuffer, tagLength: TAG_LEN * 8 },
     key,
-    cipherAndTag
+    cipherAndTag.buffer as ArrayBuffer
   );
   return new TextDecoder().decode(plainBuf);
 }
