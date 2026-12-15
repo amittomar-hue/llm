@@ -1,4 +1,3 @@
-import OpenAI from "openai";
 import { NextRequest } from "next/server";
 import { tavilySearch, formatTavilyForContext } from "@/lib/tavily";
 import { classifyIntent } from "@/lib/supabase";
@@ -37,6 +36,8 @@ import {
   refusalForInjection,
 } from "@/lib/safety";
 
+type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
+
 type ExportFormat = "pdf" | "docx" | "xlsx" | "pptx" | "csv" | "json" | "md" | "txt" | "html";
 const FORMAT_INSTRUCTIONS: Record<ExportFormat, string> = {
   pdf:  "The user wants this output downloadable as a PDF. Structure the response with clear markdown headings (#/##), short paragraphs, and bullet lists — content that prints cleanly.",
@@ -50,8 +51,8 @@ const FORMAT_INSTRUCTIONS: Record<ExportFormat, string> = {
   html: "The user wants this as an HTML file. Structure with clear headings and paragraphs.",
 };
 
-export const runtime = "nodejs";
-export const maxDuration = 60;
+export const runtime = "edge";
+export const maxDuration = 300;
 
 // Groq fallback model map. As of Dec 2026, Groq has pulled llama-3.3-70b,
 // llama-3.1-8b, and kimi-k2 from this free-tier account. Only Scout-17B
@@ -749,15 +750,9 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const groq = groqKey ? new OpenAI({
-    apiKey: groqKey,
-    baseURL: "https://api.groq.com/openai/v1",
-  }) : null;
-
-  const openRouter = openRouterKey ? new OpenAI({
-    apiKey: openRouterKey,
-    baseURL: "https://openrouter.ai/api/v1",
-  }) : null;
+  // OpenAI SDK instances removed: raw fetch + manual SSE parsing is used
+  // instead to avoid Edge Runtime SSE parser differences that corrupt
+  // markdown formatting. The SDK is still imported for type definitions.
 
   // Inject today's date so the model can reason about freshness ("as of today"
   // framing, flagging stale tactics, prioritizing recent context).
@@ -770,7 +765,7 @@ export async function POST(req: NextRequest) {
   });
   const dateInjection = `Current date: ${todayStr} (${now.toISOString().slice(0, 10)}). When the user says "latest"/"current"/"best of <year>", anchor on this date. Flag any data older than 12 months as potentially stale.`;
 
-  const groqMessages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
+  const groqMessages: ChatMessage[] = [
     {
       role: "system",
       content: isStrategicPlan
@@ -1197,7 +1192,7 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
   // we use 3.0 to leave headroom and stay safely under.
   const estimateTokens = (s: string) => Math.ceil(s.length / 3.0);
   const estimateMessagesTokens = (
-    msgs: OpenAI.Chat.Completions.ChatCompletionMessageParam[]
+    msgs: ChatMessage[]
   ) =>
     msgs.reduce((sum, m) => {
       const content = typeof m.content === "string" ? m.content : "";
@@ -1206,7 +1201,7 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
 
   // Trim a single message's content in place. Preserves persona/last-user.
   const trimSystemMessage = (
-    msg: OpenAI.Chat.Completions.ChatCompletionMessageParam,
+    msg: ChatMessage,
     targetChars: number
   ) => {
     if (typeof msg.content !== "string") return;
@@ -1226,7 +1221,7 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
   // 8. Site scrape (only if absolutely needed)
   // NEVER trim: persona, date, format hint, last user message
   const fitToBudget = (
-    msgs: OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+    msgs: ChatMessage[],
     budgetTokens: number
   ) => {
     let usage = estimateMessagesTokens(msgs);
@@ -1428,7 +1423,7 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
           // Stripped fallback message: persona + format hint + last user message only.
           // Always fits even the smallest TPM bucket (6K) with room for output.
           const lastUserMsg = [...groqMessages].reverse().find((m) => m.role === "user");
-          const slimMessages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
+          const slimMessages: ChatMessage[] = [
             groqMessages[0], // persona
             ...(requestedFormat ? [{ role: "system" as const, content: FORMAT_INSTRUCTIONS[requestedFormat] }] : []),
             ...(lastUserMsg ? [lastUserMsg] : []),
@@ -1454,28 +1449,68 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
           let lastError: Error | null = null;
 
           // ── TRY OPENROUTER FIRST (primary provider) ──────────────
-          if (openRouter) {
+          // Uses raw fetch + manual SSE parsing instead of the OpenAI SDK's
+          // streaming iterator. The SDK's SSE parser behaves differently in
+          // Edge Runtime vs Node.js, stripping newlines from model output
+          // and corrupting markdown formatting. Raw fetch is consistent.
+          if (openRouterKey) {
             const orPrimary = OPENROUTER_MODEL_MAP[effectiveModelId] ?? OPENROUTER_MODEL_MAP["DMOOP-core"];
             const orModels = [orPrimary, ...OPENROUTER_FALLBACK.filter((m) => m !== orPrimary)];
             for (const orModel of orModels) {
               try {
                 const messagesToUse = groqMessages.map((m) => ({ ...m }));
                 fitToBudget(messagesToUse, 10_000);
-                const response = await openRouter.chat.completions.create({
-                  model: orModel,
-                  messages: messagesToUse,
-                  stream: true,
-                  temperature: 0.5,
-                  max_tokens: 16384,
+                const orRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${openRouterKey}`,
+                  },
+                  body: JSON.stringify({
+                    model: orModel,
+                    messages: messagesToUse,
+                    stream: true,
+                    temperature: 0.5,
+                    max_tokens: 16384,
+                  }),
                 });
-
-                for await (const chunk of response) {
-                  const token = chunk.choices[0]?.delta?.content;
-                  if (token) {
-                    fullResponse += token;
-                    controller.enqueue(encoder.encode(token));
+                if (!orRes.ok || !orRes.body) {
+                  throw new Error(`OpenRouter HTTP ${orRes.status}`);
+                }
+                const orReader = orRes.body.getReader();
+                const orDecoder = new TextDecoder();
+                let sseBuffer = "";
+                while (true) {
+                  const { value, done } = await orReader.read();
+                  if (done) break;
+                  sseBuffer += orDecoder.decode(value, { stream: true });
+                  const lines = sseBuffer.split("\n");
+                  sseBuffer = lines.pop() ?? "";
+                  for (const line of lines) {
+                    if (!line.startsWith("data: ")) continue;
+                    const payload = line.slice(6);
+                    if (payload.trim() === "[DONE]") continue;
+                    try {
+                      const parsed = JSON.parse(payload);
+                      const token = parsed?.choices?.[0]?.delta?.content;
+                      if (token) {
+                        fullResponse += token;
+                        controller.enqueue(encoder.encode(token));
+                      }
+                    } catch {}
                   }
                 }
+                if (sseBuffer.trim().startsWith("data: ") && !sseBuffer.includes("[DONE]")) {
+                  try {
+                    const parsed = JSON.parse(sseBuffer.trim().slice(6));
+                    const token = parsed?.choices?.[0]?.delta?.content;
+                    if (token) {
+                      fullResponse += token;
+                      controller.enqueue(encoder.encode(token));
+                    }
+                  } catch {}
+                }
+
                 if (fullResponse.trim().length > 0) {
                   succeeded = true;
                   break;
@@ -1489,7 +1524,8 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
           }
 
           // ── GROQ FALLBACK (if OpenRouter failed or unavailable) ──
-          if (!succeeded && groq) {
+          // Also uses raw fetch + manual SSE for Edge Runtime consistency.
+          if (!succeeded && groqKey) {
 
           for (const modelName of tryModels) {
             // Try full → slim on each model in the chain
@@ -1505,22 +1541,44 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
               fitToBudget(messagesToUse, inputBudget);
 
               try {
-                const response = await groq!.chat.completions.create({
-                  model: modelName,
-                  messages: messagesToUse,
-                  stream: true,
-                  // 0.5 over 0.7 — at the 8K-token cap, slightly tighter
-                  // sampling holds coherence across 6K-word answers
-                  // (cross-section references, table consistency).
-                  temperature: 0.5,
-                  max_tokens: reservedOutput,
+                const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${groqKey}`,
+                  },
+                  body: JSON.stringify({
+                    model: modelName,
+                    messages: messagesToUse,
+                    stream: true,
+                    temperature: 0.5,
+                    max_tokens: reservedOutput,
+                  }),
                 });
-
-                for await (const chunk of response) {
-                  const token = chunk.choices[0]?.delta?.content;
-                  if (token) {
-                    fullResponse += token;
-                    controller.enqueue(encoder.encode(token));
+                if (!groqRes.ok || !groqRes.body) {
+                  throw new Error(`Groq HTTP ${groqRes.status}: ${await groqRes.text().catch(() => "")}`);
+                }
+                const groqReader = groqRes.body.getReader();
+                const groqDecoder = new TextDecoder();
+                let groqSseBuffer = "";
+                while (true) {
+                  const { value, done } = await groqReader.read();
+                  if (done) break;
+                  groqSseBuffer += groqDecoder.decode(value, { stream: true });
+                  const groqLines = groqSseBuffer.split("\n");
+                  groqSseBuffer = groqLines.pop() ?? "";
+                  for (const line of groqLines) {
+                    if (!line.startsWith("data: ")) continue;
+                    const payload = line.slice(6);
+                    if (payload.trim() === "[DONE]") continue;
+                    try {
+                      const parsed = JSON.parse(payload);
+                      const token = parsed?.choices?.[0]?.delta?.content;
+                      if (token) {
+                        fullResponse += token;
+                        controller.enqueue(encoder.encode(token));
+                      }
+                    } catch {}
                   }
                 }
                 succeeded = true;
