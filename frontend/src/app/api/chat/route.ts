@@ -1297,17 +1297,7 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
         // steps are confirmation labels — the actual context for those
         // is already injected via voiceProfileContext + trainingPairsContext.
         // ───────────────────────────────────────────────────────────
-        // Skip the planner when the user's prompt is long and
-        // self-contained (e.g. editing a document with feedback, or a
-        // detailed brief). The planner + Tavily searches cost 10-20s
-        // of the 60s budget; on large prompts those seconds are better
-        // spent letting the main model generate.
-        const totalInputChars = groqMessages.reduce((n, m) => n + (typeof m.content === "string" ? m.content.length : 0), 0);
-        const skipPlanner = totalInputChars > 12_000 || userQuery.length > 3_000;
         try {
-          if (skipPlanner) {
-            controller.enqueue(encoder.encode(RESEARCH_DONE_MARKER));
-          } else {
           const recentContext = messages
             .slice(-4)
             .map((m) => `${m.role.toUpperCase()}: ${m.content.slice(0, 300)}`)
@@ -1392,7 +1382,6 @@ NO TEXT IN THE IMAGE — same rule as the baseline contract. Do NOT put the asse
               content: `USER INTENT (planner distilled): ${plan.intent}`,
             });
           }
-          } // end else (skipPlanner)
         } catch (e) {
           // Planner failed → close the research phase so the client
           // stops waiting and stream the answer normally. UX loss
